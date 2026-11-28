@@ -174,3 +174,14 @@ function plotMasked(X, Y, M, good, yLabel, ttl)
     cb.Label.String = 'Magnitude (dB)';
     view(-35, 30)
 end
+
+%% ---- full transfer functions & steady-state error check ----
+sysP = tf(double(coeffs(Np, s, 'All')), double(coeffs(Dp, s, 'All')));
+sysC = tf(ctrlNum, ctrlDen);
+sysL = sysC * sysP;          % open-loop L(s) = C(s)*P(s)
+sysT = feedback(sysL, 1);    % closed-loop T(s) = L(s)/(1 + L(s))
+disp('--- Plant P(s) (factored) ---'),       zpk(sysP)
+disp('--- Open-loop L(s) (factored) ---'),   zpk(sysL)
+disp('--- Closed-loop T(s) ---'),            sysT
+fprintf('Closed-loop DC gain T(0) = %.6f  (step e_ss = %.6f)\n', ...
+        dcgain(sysT), 1 - dcgain(sysT))
