@@ -141,7 +141,7 @@ period.
 \end{figure}
 
 \section{Question B}
-The sample controller must not be implemented in the physical system. Since the controller is running on
+The sample controller must now be implemented in the physical system. Since the controller is running on
 an Arduino, which is digital, it must first be discretized. The Bilinear Transformation will be used,
 with the following substitution for $s$:
 
@@ -173,6 +173,97 @@ Then the Z-transform can be applied to convert it to the sampling domain:
 \begin{equation}
   u[k] = 0.99875078076u[k - 1] - 6.9962398501e[k] + 6.9950156152e[k-1]
 \end{equation}
+
+
+% input the real system response with the sample controller here
+
+\section{Question C}
+
+Since the sample controller given does not meet the required time-domain specifications given in the lab manual,
+it is necessary to design a new one. This will be done using the pole placement technique. This technique
+allows for the controller coefficients to be chosen given the existing plant and the desired poles (in the form
+of a characteristic equation of the desired system). The poles therefore must be chosen based on the time-domain
+specifications provided. Equation \ref{eq:plant} shows the full plant (which includes the entire inner-loop system).
+
+\begin{equation}
+  \label{eq:plant}
+  P(s) = \frac{- 66.2643344750649s - 3659.13168349257}{s^5 + 80.1772601756227*s^4 + 1633.93997901364*s^3 + 14137.4739051196*s^2}
+\end{equation}
+
+The controller will be designed as a simple first order controller,
+combined with an integrator to maintain zero steady-state error, as seen below in equation \ref{eq:controller}.
+
+\begin{equation}
+  \label{eq:controller}
+  C(s) = \frac{g_2s^2 + g_1s + g_0}{s(s + f1)}
+\end{equation}
+
+The characteristic polynomial of the actual system is then, shown in equation \ref{eq:ch-poly-actual}.
+
+\begin{equation}
+  \label{eq:ch-poly-actual}
+  \pi_{actual}(s) = N_PN_C + D_PD_C
+\end{equation}
+
+Where $N_P$ and $N_C$ are the numerators of the plant and controller, respectively, and $D_P$ and $D_C$ are
+the denominators of the plant and contrller, respectively. The characteristic polynomial of the actual system
+will be seventh order, since that is the maximum order of the products of the numerators and denominators of
+the plant and the controller. Since pole placement involves comparing the characteristic polynomial of the
+actual system with that of the desired one, it must be that the desired characteristic polynomial is also
+of the seventh order. \par
+There are only two poles that can be determined unconditionally, and those are the two dominant poles of the
+system, which are calculated using the time-domain specifications given. The other five poles must be
+non-dominant. First, the two dominant poles will be calculated. \par
+
+With the given time-domain specifications,
+namely the maximum overshoot percentage and 2\% settling time, the maximum damping ratio and the minimum
+natural frequency can be determined, using the following two equations:
+
+\begin{equation}
+  \zeta < \frac{ln(frac{OS\%}{100\%})}{\sqrt{\pi^2 + (ln (\frac{OS\%}{100\%}))^2}}
+\end{equation}
+
+\begin{equation}
+  \omega_n < \frac{4}{\zeta \times T_{settle_{2\%}}}
+\end{equation}
+
+Where $\zeta$ is the damping ratio and $\omega_n$ is the natural frequency. Substituting the desired time-domain
+specifications gives the following values:
+
+\[
+  \zeta < 0.4559
+\]
+
+\[
+  \omega_n > 1.2533 \ (when \zeta = \zeta_{min})
+\]
+
+Choosing these values provides the two dominant poles for the desired characteric polynomial, using the following
+equation which represents a typical second order system step response:
+
+\begin{equation}
+  \pi_{second \ order}(s) = s^2 + 2 \zeta \omega_n s + \omega_n^2
+\end{equation}
+
+There is, however, one more implicit requirement that the controller must meet, and this is the maximum output voltage. As described in Lab 2, the
+input voltage to the motor must remain below $6V$ in order to remain safe for the system. The equation which determines
+the output of the voltage is dependent on only the damping ratio and natural frequency (when ignoring
+the effect of non-dominant poles on the system) and so the following chart in figure \ref{fig:outer-loop-controller-design}
+can be made showing the relationship between the three requirements.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/outer-loop-controller-design.jpeg}
+  \label{fig:outer-loop-controller-design}
+\end{figure}
+
+In figure \ref{fig:outer-loop-controller-design}, the y-axis is the damping ratio, the x-axis is the natural frequency
+and the colours represent the magnitude of the voltage output by the system. Certain areas are blacked out because
+those values of $\zeta$ and $\omega_n$ would not meet the time-domain specifications. The red line on the
+graph represents where the maximum voltage hits 6V, and so that is the boundary for this system. A range of values
+for $\zeta$ and $\omega_n$ is now available, which will be translated into dominant poles using the
+following equation:
+
 
 
 
