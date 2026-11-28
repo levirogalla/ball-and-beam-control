@@ -190,12 +190,13 @@ specifications provided. Equation \ref{eq:plant} shows the full plant (which inc
   P(s) = \frac{- 66.2643344750649s - 3659.13168349257}{s^5 + 80.1772601756227*s^4 + 1633.93997901364*s^3 + 14137.4739051196*s^2}
 \end{equation}
 
-The controller will be designed as a simple first order controller,
-combined with an integrator to maintain zero steady-state error, as seen below in equation \ref{eq:controller}.
+The controller will be designed as a strictly proper second order controller;
+an integrator is not needed in the controller to maintain zero steady-state error, as
+the plant already contains mulitple. The controller form can be seen below in equation \ref{eq:controller}.
 
 \begin{equation}
   \label{eq:controller}
-  C(s) = \frac{g_2s^2 + g_1s + g_0}{s(s + f1)}
+  C(s) = \frac{g_1s + g_0}{s^2 + f_1s + f_0}
 \end{equation}
 
 The characteristic polynomial of the actual system is then, shown in equation \ref{eq:ch-poly-actual}.
@@ -242,6 +243,7 @@ Choosing these values provides the two dominant poles for the desired characteri
 equation which represents a typical second order system step response:
 
 \begin{equation}
+  \label{eq:second-order-ch-poly}
   \pi_{second \ order}(s) = s^2 + 2 \zeta \omega_n s + \omega_n^2
 \end{equation}
 
@@ -251,7 +253,7 @@ the output of the voltage is dependent on only the damping ratio and natural fre
 the effect of non-dominant poles on the system) and so the following chart in figure \ref{fig:outer-loop-controller-design}
 can be made showing the relationship between the three requirements.
 
-\begin{figure}
+\begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/outer-loop-controller-design.jpeg}
   \label{fig:outer-loop-controller-design}
@@ -259,11 +261,55 @@ can be made showing the relationship between the three requirements.
 
 In figure \ref{fig:outer-loop-controller-design}, the y-axis is the damping ratio, the x-axis is the natural frequency
 and the colours represent the magnitude of the voltage output by the system. Certain areas are blacked out because
-those values of $\zeta$ and $\omega_n$ would not meet the time-domain specifications. The red line on the
+those values of $\zeta$ and $\omega_n$ do not meet the time-domain specifications. The red line on the
 graph represents where the maximum voltage hits 6V, and so that is the boundary for this system. A range of values
-for $\zeta$ and $\omega_n$ is now available, which will be translated into dominant poles using the
-following equation:
+for $\zeta$ and $\omega_n$ is now available, which will be translated into dominant poles using equation \ref{eq:second-order-ch-poly}.
+\par
+Now that the dominant poles have a chosen appropriate range, the non-dominant poles can be discussed. Five of these
+poles will exist, and they will have to be on the real axis so as to not introduce extra
+oscillations to the system, and they will also have to be far from the origin so that they decay quickly enough
+so as to not
+have a tangible effect on the system response. However, they cannot be too far away, as the faster the decay,
+the more voltage required to enable this quick delay, and they will push the voltage values too high. For these
+reasons they have been chosen to be roughly five times further away from the imaginary axis than the dominant
+poles. \par
 
+The pole placements were then experimented with, within the appropriate range provided by figure \ref{fig:outer-loop-controller-design},
+until they met the time-domain and maximum voltage criteria. The chosen values are shown below:
+
+\[
+  \zeta = 0.966869
+\]
+
+\[
+  \omega_n = 0.944444
+\]
+
+The controller coefficients were then solved for using Matlab, by equating the desired characteristic polynomial
+to that of the actual system. The following controller was calculated:
+
+\begin{equation}
+  C(s) = \frac{-197.42s - 74.793}{s^2 + 10.915s + 45.124}
+\end{equation}
+
+The step repsonse of the simulated system can be seen in figure \ref{fig:c-outer-controller-response},
+where it clearly has an overshoot less than $45\%$ and settles within $7$ seconds. The voltage output of
+the system can be seen in figure \ref{fig:c-outer-controller-response-voltage}, where it is seen to not
+encroach $\pm 6V$.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/c-outer-controller-response.png}
+  \label{fig:c-outer-controller-response}
+  \caption{Full system step response}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/c-outer-controller-response-voltage.png}
+  \label{fig:c-outer-controller-response-voltage}
+  \caption{Voltage output of system step response}
+\end{figure}
 
 
 
