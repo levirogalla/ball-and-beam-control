@@ -9,13 +9,16 @@ inRegion  = @(r) all(real(r) < 0);    % allowed region for ALL closed-loop poles
 
 zetaRange = [0.28 3];
 WnRange   = [0.1 2];
-wRange    = [-1 3];                   % log10 of frequency range, rad/s
+wRange    = [-1 10];                   % log10 of frequency range, rad/s
 
-Wn0   = 0.253535;                      % fixed Wn for the zeta sweep
-zeta0 = 2.06586;                     % fixed zeta for the Wn sweep
+Wn0   = 3.4;                      % fixed Wn for the zeta sweep
+zeta0 = 0.994343;                     % fixed zeta for the Wn sweep
 
-designWn = 0.94;                     % design point to check at the end
-designZeta   = 0.994343;
+% designWn = 0.94;                     % design point to check at the end
+% designZeta   = 0.994343;
+designWn = 1.9;                     % design point to check at the end
+designZeta   = 1;
+designTau = 0.598583;
 
 stepSize     = 0.15;                     % reference step size
 Vmax         = 6;                     % motor voltage limit
@@ -24,7 +27,7 @@ minSigma     = 4/7;                   % voltage map only keeps zeta*Wn >= this
                                       % (4/7 ~ 7 s settling, from Ts ~ 4/(zeta*Wn))
 
 %% ---- numeric inner plant (monic denominator) ----
-syms s C1 C2 C3 P1 P2 K2 K3
+syms s C1 C2 C3 P1 P2 K2 K3 tau
 innerController = (C1*s + C2) / (s + C3);
 motorPlant      = P1 / (P2*s^2 + s);
 Lin             = innerController * motorPlant;
@@ -39,6 +42,9 @@ Dp = expand(Dp / lead(1));
 %% ---- outer controller and pole placement ----
 % 4 controller unknowns -> choose 4 poles (2 dominant + 2 fast), 3 left over
 syms Ca Cb Cc Cd zeta Wn a2 a1 a0
+
+lowPass = 1 / (tau*s + 1);
+
 Nc = Ca*s + Cb;
 Dc = s^2 + Cc*s + Cd;
 charActual = collect(expand(Dc*Dp + Nc*Np), s);          % 7th order
@@ -55,88 +61,28 @@ sol  = solve(c1(2:end) == c2(2:end), vars);              % 7 equations, 7 unknow
 % closed loop: T = Nc*Np / (Dc*Dp + Nc*Np), and that denominator is charDesired
 NcSol   = subs(Nc, [Ca Cb], [sol.Ca sol.Cb]);
 charSol = subs(charDesired, [a2 a1 a0], [sol.a2 sol.a1 sol.a0]);
-T = NcSol * Np / charSol;
+T = lowPass*(NcSol * Np / charSol);
 
-H      = matlabFunction(T, 'Vars', {s, zeta, Wn});                       % H(s, zeta, Wn)
 cf     = matlabFunction(coeffs(charSol, s, 'All'), 'Vars', {zeta, Wn});  % char. poly coeffs
-isGood = @(z, wn) checkPoles(cf(z, wn), inRegion);
+isGood = @(z, wn) checkPoles(cf(z, wn), inRegion) && z*wn>4/7;
 
-%% ---- peak motor voltage for a step reference ----
-% V/R = F * [Cout/(1 + Cout*Gp)] * [Cin/(1 + Cin*Pm)]
-Cin = subs(innerController, [C1 C2 C3], plantVals(1:3));
-Pm  = subs(motorPlant,      [P1 P2],    plantVals(4:5));
-Vr  = NcSol * Dp / charSol * Cin/(1 + Cin*Pm);
-if tauPrefilter > 0
-    Vr = Vr / (tauPrefilter*s + 1)^2;
-end
-[nV, dV] = numden(simplifyFraction(Vr));
-fnV = matlabFunction(coeffs(nV, s, 'All'), 'Vars', {zeta, Wn});
-fdV = matlabFunction(coeffs(dV, s, 'All'), 'Vars', {zeta, Wn});
+    
+%% solve for voltage output
 
-zm = linspace(zetaRange(1), zetaRange(2), 100);
-wm = linspace(WnRange(1),   WnRange(2),   100);
-[Zm, WNm] = ndgrid(zm, wm);
-peakV = nan(size(Zm));
-for k = 1:numel(Zm)
-    if Zm(k)*WNm(k) >= minSigma && isGood(Zm(k), WNm(k))
-        sysV = tf(fnV(Zm(k), WNm(k)), fdV(Zm(k), WNm(k)));
-        peakV(k) = stepSize * max(abs(step(sysV)));
-    end
-end
+voltageTF = T / (motorPlant * K2 * K3/s^2);
 
-figure
-contourf(wm, zm, peakV, 20, 'LineColor', 'none'), hold on
-contour(wm, zm, peakV, [Vmax Vmax], 'r', 'LineWidth', 2)
-plot(wm, minSigma./wm, 'k--', 'LineWidth', 1.5)       % zeta*Wn = minSigma boundary
-ylim(zetaRange)
-caxis([0 5*Vmax])                     % values above 5x the limit show as the top colour
-xlabel('\omega_n'), ylabel('\zeta')
-cb = colorbar;  cb.Label.String = 'Peak voltage (V)';
-title(sprintf('Peak voltage for a %g step (red = %g V, dashed: \\zeta\\omega_n = %.3g)', ...
-      stepSize, Vmax, minSigma))
+voltageTFZeta = subs(voltageTF, [P1 P2 K2 K3 tau], [-1.8906 0.018107 0.0609 -4.25 1]);
+voltageResponse = matlabFunction(voltageTFZeta, 'Vars', {s, zeta, Wn});
+% plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, 100, 100);
 
-%% ---- magnitude vs frequency and zeta (Wn fixed); black = outside region ----
-w  = logspace(wRange(1), wRange(2), 400);
-zv = linspace(zetaRange(1), zetaRange(2), 60);
-[W, Z] = meshgrid(w, zv);
-M = 20*log10(abs(H(1j*W, Z, Wn0)));
-good = arrayfun(@(z) isGood(z, Wn0), zv);
-plotMasked(W, Z, M, good, '\zeta', sprintf('Varying \\zeta  (\\omega_n = %g)', Wn0))
+voltageTFTau = subs(voltageTF, [P1 P2 K2 K3 zeta], [-1.8906 0.018107 0.0609 -4.25 1]); % lock zeta to 1 for critical damping
+voltageResponse = matlabFunction(voltageTFTau, 'Vars', {s, tau, Wn});
+% plotVoltageResponse(isGood, voltageResponse, stepSize, [0.1 1], [0.1 10], Vmax, 1000, 100);
 
-%% ---- magnitude vs frequency and Wn (zeta fixed); black = outside region ----
-wnv = linspace(WnRange(1), WnRange(2), 60);
-[W, WN] = meshgrid(w, wnv);
-M = 20*log10(abs(H(1j*W, zeta0, WN)));
-good = arrayfun(@(wn) isGood(zeta0, wn), wnv);
-plotMasked(W, WN, M, good, '\omega_n', sprintf('Varying \\omega_n  (\\zeta = %g)', zeta0))
-
-%% ---- 4D: frequency, zeta, Wn as axes, magnitude as colour ----
-% shows only points inside the pole region with magnitude below 0 dB
-w3  = logspace(wRange(1), wRange(2), 80);
-zv3 = linspace(zetaRange(1), zetaRange(2), 30);
-wn3 = linspace(WnRange(1), WnRange(2), 30);
-
-[Wg, Zg, WNg] = meshgrid(w3, zv3, wn3);            % dims: zeta x omega x Wn
-M = 20*log10(abs(H(1j*Wg, Zg, WNg)));
-
-[Zs, WNs] = ndgrid(zv3, wn3);
-good   = arrayfun(isGood, Zs, WNs);                % zeta x Wn
-stable = repmat(permute(good, [1 3 2]), 1, numel(w3), 1);
-keep   = stable & M < 0;
-
-figure
-scatter3(Wg(keep), Zg(keep), WNg(keep), 10, M(keep), 'filled')
-set(gca, 'XScale', 'log')
-xlabel('\omega (rad/s)'), ylabel('\zeta'), zlabel('\omega_n')
-title('Inside pole region and magnitude < 0 dB')
-colormap(parula)
-cb = colorbar;
-cb.Label.String = 'Magnitude (dB)';
-grid on, view(-35, 25)
 
 %% ---- check the chosen design point ----
 gains   = double(subs([sol.Ca sol.Cb sol.Cc sol.Cd], ...
-                      [zeta Wn], [designZeta designWn]));
+                      [zeta Wn tau], [designZeta designWn designTau]));
 ctrlNum = gains(1:2);
 ctrlDen = [1 gains(3:4)];
 clPoles = roots(cf(designZeta, designWn));
@@ -150,28 +96,46 @@ if ~inRegion(clPoles)
     warning('Design point has closed-loop poles outside the region.')
 end
 
-%% ---- local functions (must stay at the end of the script) ----
-function ok = checkPoles(c, inRegion)
-    ok = all(isfinite(c)) && inRegion(roots(c));
-end
+%% ---- local functions ----
 
-function plotMasked(X, Y, M, good, yLabel, ttl)
-    mask  = repmat(good(:), 1, size(M, 2));        % one row per zeta/Wn value
-    Mgood = M;  Mgood(~mask) = NaN;
-    Mbad  = M;  Mbad(mask)   = NaN;
-
-    figure
-    surf(X, Y, Mgood, 'EdgeColor', 'none'), hold on
-    surf(X, Y, Mbad, 'FaceColor', 'k', 'EdgeColor', 'none')
-    set(gca, 'XScale', 'log')
-    lims = [min(Mgood(:)) max(Mgood(:))];
-    if all(isfinite(lims)) && lims(2) > lims(1)
-        caxis(lims)                                % colours set by the good region
+function plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, numHarmonics, numVals)
+    %% ---- peak voltage over a grid of zeta and Wn (square-wave harmonics) ----
+    period       = 80;     % square-wave period in seconds (half of it must exceed settling time)
+    
+    % 1) odd harmonic numbers and their coefficients
+    harmonicNumbers = 1:2:(2*numHarmonics - 1);              % 1, 3, 5, ...
+    coefficients    = 2*stepSize ./ (pi*harmonicNumbers);    % 2*stepSize/(pi*k)
+    
+    % 2) the frequency of each harmonic
+    frequencies = harmonicNumbers * 2*pi/period;             % rad/s
+    
+    % grid of designs: rows = zeta, columns = Wn
+    zetaValues = linspace(zetaRange(1), zetaRange(2), numVals);
+    wnValues   = linspace(WnRange(1),   WnRange(2),   numVals);
+    [zetaGrid, wnGrid] = ndgrid(zetaValues, wnValues);
+    
+    % time runs along the 3rd dimension, so voltage is (zeta x Wn x time)
+    time    = reshape(linspace(0, period/2, 2000), 1, 1, []);
+    voltage = zeros(numel(zetaValues), numel(wnValues), numel(time));
+    
+    % 3) and 4) for each harmonic: response at every (zeta, Wn), then add its sine wave
+    
+    for n = 1:numHarmonics
+        response = voltageResponse(1j*frequencies(n), zetaGrid, wnGrid);   % complex, one per (zeta, Wn)
+        voltage  = voltage + coefficients(n) * abs(response) .* sin(frequencies(n)*time + angle(response));
     end
-    xlabel('\omega (rad/s)'), ylabel(yLabel), zlabel('Magnitude (dB)')
-    title(ttl)
-    cb = colorbar;
-    cb.Label.String = 'Magnitude (dB)';
+    
+    % peak over time for each design; blank out unstable ones
+    peakVoltage = max(abs(voltage), [], 3);
+    good = arrayfun(isGood, zetaGrid, wnGrid);
+    peakVoltage(~good) = NaN;
+    
+    figure
+    surf(wnValues, zetaValues, peakVoltage, 'EdgeColor', 'none'), hold on
+    contour3(wnValues, zetaValues, peakVoltage, [Vmax Vmax], 'r', 'LineWidth', 2)
+    xlabel('\omega_n'), ylabel('\zeta'), zlabel('Peak voltage (V)')
+    title(sprintf('Peak voltage for a %g step (red = %g V limit)', stepSize, Vmax))
+    cb = colorbar;  cb.Label.String = 'Peak voltage (V)';
     view(-35, 30)
 end
 
@@ -185,3 +149,7 @@ disp('--- Open-loop L(s) (factored) ---'),   zpk(sysL)
 disp('--- Closed-loop T(s) ---'),            sysT
 fprintf('Closed-loop DC gain T(0) = %.6f  (step e_ss = %.6f)\n', ...
         dcgain(sysT), 1 - dcgain(sysT))
+
+function ok = checkPoles(c, inRegion)
+    ok = all(isfinite(c)) && inRegion(roots(c));
+end
