@@ -250,16 +250,16 @@ equation which represents a typical second order system step response:
 There is, however, one more implicit requirement that the controller must meet, and this is the maximum output voltage. As described in Lab 2, the
 input voltage to the motor must remain below $6V$ in order to remain safe for the system. The equation which determines
 the output of the voltage is dependent on only the damping ratio and natural frequency (when ignoring
-the effect of non-dominant poles on the system) and so the following chart in figure \ref{fig:outer-loop-controller-design}
+the effect of non-dominant poles on the system) and so the following chart in figure \ref{fig:c-outer-loop-controller-design}
 can be made showing the relationship between the three requirements.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/outer-loop-controller-design.jpeg}
-  \label{fig:outer-loop-controller-design}
+  \includegraphics[width=0.7\textwidth]{figures/c-outer-loop-controller-design.jpeg}
+  \label{fig:c-outer-loop-controller-design}
 \end{figure}
 
-In figure \ref{fig:outer-loop-controller-design}, the y-axis is the damping ratio, the x-axis is the natural frequency
+In figure \ref{fig:c-outer-loop-controller-design}, the y-axis is the damping ratio, the x-axis is the natural frequency
 and the colours represent the magnitude of the voltage output by the system. Certain areas are blacked out because
 those values of $\zeta$ and $\omega_n$ do not meet the time-domain specifications. The red line on the
 graph represents where the maximum voltage hits 6V, and so that is the boundary for this system. A range of values
@@ -274,7 +274,7 @@ the more voltage required to enable this quick delay, and they will push the vol
 reasons they have been chosen to be roughly five times further away from the imaginary axis than the dominant
 poles. \par
 
-The pole placements were then experimented with, within the appropriate range provided by figure \ref{fig:outer-loop-controller-design},
+The pole placements were then experimented with, within the appropriate range provided by figure \ref{fig:c-outer-loop-controller-design},
 until they met the time-domain and maximum voltage criteria. The chosen values are shown below:
 
 \[
@@ -311,6 +311,39 @@ encroach $\pm 6V$.
   \caption{Voltage output of system step response}
 \end{figure}
 
+The continuous controller must now be discretized in order to succesfully implement it into the Arduino
+code. The sampling time will be $T = 0.0005s$, as this was the justified sampling time in previous
+implementations. Using the bilinear transform once again, for reasons already listed, the discrete controller
+is as seen in equation \ref{eq:disc-controller}.
 
+\begin{equation}
+  \label{eq:disc-controller}
+  D[z] = \frac{-0.04923 z^2 - 9.324e-06 z + 0.04922}{z^2 - 1.995 z + 0.9946}
+\end{equation}
+
+Once discretized, the discrete controller was implemented into the Simulink model, and its response and
+resulting voltage output can be seen in \ref{fig:c-disc-response} and \ref{fig:c-disc-voltage},
+respectively.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/c-disc-response.png}
+  \label{fig:c-disc-response}
+  \caption{Discrete controller system step input response}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/c-disc-voltage.png}
+  \label{fig:c-disc-voltage}
+  \caption{Discrete controller system voltage output}
+\end{figure}
+
+The discrete controller can then be put through the inverse Z-transform to get the following equation,
+which can then be implemented directly in the Arduino code.
+
+\[
+  u[k] = 1.99454611666546u[k-1] - 0.994557366934563 u[k-2] - 0.0492252124366581 e[k] - 9.32365677652242 \times 10^{-6} e[k-1] + 0.0492158887798816 e[k-2]
+\]
 
 \end{document}
