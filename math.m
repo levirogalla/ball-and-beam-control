@@ -4,7 +4,7 @@ clear; clc
 
 %% ---- settings ----
 plantVals = [-2.452 -135.4 24.95 -1.8906 0.018107 0.0609 -4.25];  % C1 C2 C3 P1 P2 K2 K3
-fastMult  = 5;                       % 2 fast poles at -fastMult*zeta*Wn
+fastMult  = 10;                       % 2 fast poles at -fastMult*zeta*Wn
 inRegion  = @(r) all(real(r) < 0);    % allowed region for ALL closed-loop poles
 
 zetaRange = [0.28 3];
@@ -16,14 +16,13 @@ zeta0 = 0.994343;                     % fixed zeta for the Wn sweep
 
 % designWn = 0.94;                     % design point to check at the end
 % designZeta   = 0.994343;
-designWn = 1.9;                     % design point to check at the end
+designWn = 2.28894;                     % design point to check at the end
 designZeta   = 1;
-designTau = 0.598583;
+designTau = 0.758794;
 
 stepSize     = 0.15;                     % reference step size
 Vmax         = 6;                     % motor voltage limit
-tauPrefilter = 0;                     % reference prefilter 1/(tau*s+1)^2; 0 = none
-minSigma     = 4/7;                   % voltage map only keeps zeta*Wn >= this
+minSigma     = 4/7;                   % only keep designs with zeta*Wn > this
                                       % (4/7 ~ 7 s settling, from Ts ~ 4/(zeta*Wn))
 
 %% ---- numeric inner plant (monic denominator) ----
@@ -64,20 +63,21 @@ charSol = subs(charDesired, [a2 a1 a0], [sol.a2 sol.a1 sol.a0]);
 T = lowPass*(NcSol * Np / charSol);
 
 cf     = matlabFunction(coeffs(charSol, s, 'All'), 'Vars', {zeta, Wn});  % char. poly coeffs
-isGood = @(z, wn) checkPoles(cf(z, wn), inRegion) && z*wn>4/7;
+isGood = @(z, wn) checkPoles(cf(z, wn), inRegion) && z*wn > minSigma;
 
     
 %% solve for voltage output
 
 voltageTF = T / (motorPlant * K2 * K3/s^2);
 
-voltageTFZeta = subs(voltageTF, [P1 P2 K2 K3 tau], [-1.8906 0.018107 0.0609 -4.25 1]);
+voltageTFZeta = subs(voltageTF, [P1 P2 K2 K3 tau], [-1.8906 0.018107 0.0609 -4.25 0]);
 voltageResponse = matlabFunction(voltageTFZeta, 'Vars', {s, zeta, Wn});
-% plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, 100, 100);
+% plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, 100, 100, '\zeta');
 
 voltageTFTau = subs(voltageTF, [P1 P2 K2 K3 zeta], [-1.8906 0.018107 0.0609 -4.25 1]); % lock zeta to 1 for critical damping
 voltageResponse = matlabFunction(voltageTFTau, 'Vars', {s, tau, Wn});
-% plotVoltageResponse(isGood, voltageResponse, stepSize, [0.1 1], [0.1 10], Vmax, 1000, 100);
+isGoodTau = @(t, wn) isGood(1, wn);    % first input is tau here, so check poles with zeta = 1
+% plotVoltageResponse(isGoodTau, voltageResponse, stepSize, [0.1 2], [0.1 10], Vmax, 1000, 200, '\tau');
 
 
 %% ---- check the chosen design point ----
@@ -92,13 +92,13 @@ fprintf('Controller numerator:   [%s]\n', num2str(ctrlNum, '%.5g  '))
 fprintf('Controller denominator: [%s]\n', num2str(ctrlDen, '%.5g  '))
 disp('Closed-loop poles:'),  disp(clPoles)
 disp('Controller poles:'),   disp(roots(ctrlDen))
-if ~inRegion(clPoles)
-    warning('Design point has closed-loop poles outside the region.')
+if ~isGood(designZeta, designWn)
+    warning('Design point fails isGood (pole region or zeta*Wn > minSigma).')
 end
 
 %% ---- local functions ----
 
-function plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, numHarmonics, numVals)
+function plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, numHarmonics, numVals, yName)
     %% ---- peak voltage over a grid of zeta and Wn (square-wave harmonics) ----
     period       = 80;     % square-wave period in seconds (half of it must exceed settling time)
     
@@ -133,7 +133,7 @@ function plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRan
     figure
     surf(wnValues, zetaValues, peakVoltage, 'EdgeColor', 'none'), hold on
     contour3(wnValues, zetaValues, peakVoltage, [Vmax Vmax], 'r', 'LineWidth', 2)
-    xlabel('\omega_n'), ylabel('\zeta'), zlabel('Peak voltage (V)')
+    xlabel('\omega_n'), ylabel(yName), zlabel('Peak voltage (V)')
     title(sprintf('Peak voltage for a %g step (red = %g V limit)', stepSize, Vmax))
     cb = colorbar;  cb.Label.String = 'Peak voltage (V)';
     view(-35, 30)
