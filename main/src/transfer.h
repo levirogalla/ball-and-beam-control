@@ -13,10 +13,8 @@ float motor_controller_theta_to_volt_1(float theta_target, float theta,
                                        float *previous_state);
 
 // Initialize both history values to 0 and retain them between control updates.
-float ball_controller_position_to_motor_angle(float position_target,
-                                              float position,
-                                              float *previous_output,
-                                              float *previous_error);
+float ball_controller_position_to_motor_angle(float dist_target, float dist,
+                                              float *previous_state);
 
 void motor_controller_enable(bool enable);
 

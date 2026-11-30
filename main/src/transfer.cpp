@@ -11,6 +11,11 @@
 #define MOTOR_CONTROLLER_FIRST_ORDER_G0 4.8363f
 #define MOTOR_CONTROLLER_FIRST_ORDER_G1 -4.9717f
 
+#define DISTANCE_CONTROLLER_FIRST_ORDER_F0 -0.9987508f
+#define DISTANCE_CONTROLLER_FIRST_ORDER_F1 1.0f
+#define DISTANCE_CONTROLLER_FIRST_ORDER_G0 6.995016f
+#define DISTANCE_CONTROLLER_FIRST_ORDER_G1 -6.99624f
+
 #define BALL_CONTROLLER_PREVIOUS_OUTPUT_COEFF 0.99875078076f
 #define BALL_CONTROLLER_CURRENT_ERROR_COEFF -6.9962398501f
 #define BALL_CONTROLLER_PREVIOUS_ERROR_COEFF 6.9950156152f
@@ -45,18 +50,20 @@ float motor_controller_theta_to_volt_1(float theta_target, float theta,
   return u;
 }
 
-float ball_controller_position_to_motor_angle(float position_target,
-                                              float position,
-                                              float *previous_output,
-                                              float *previous_error) {
-  float error = position_target - position;
-  float output =
-      BALL_CONTROLLER_PREVIOUS_OUTPUT_COEFF * (*previous_output) +
-      BALL_CONTROLLER_CURRENT_ERROR_COEFF * error +
-      BALL_CONTROLLER_PREVIOUS_ERROR_COEFF * (*previous_error);
-  *previous_output = output;
-  *previous_error = error;
-  return output;
+float ball_controller_position_to_motor_angle(float dist_target, float dist,
+                                              float *previous_state) {
+  float err = dist_target - dist;
+  float state = err - (DISTANCE_CONTROLLER_FIRST_ORDER_F0 /
+                       DISTANCE_CONTROLLER_FIRST_ORDER_F1) *
+                          *previous_state;
+  float u = (DISTANCE_CONTROLLER_FIRST_ORDER_G1 /
+             DISTANCE_CONTROLLER_FIRST_ORDER_F1) *
+                state +
+            (DISTANCE_CONTROLLER_FIRST_ORDER_G0 /
+             DISTANCE_CONTROLLER_FIRST_ORDER_F1) *
+                *previous_state;
+  *previous_state = state;
+  return u;
 }
 
 static bool s_enable_motor_control = false;

@@ -47,8 +47,7 @@ int motor_init()
   return 0;
 }
 
-static void motor_voltage_set(float volts)
-{
+static void motor_voltage_set(float volts) {
   if (volts > VMAX)
     volts = VMAX;
   if (volts < -VMAX)
