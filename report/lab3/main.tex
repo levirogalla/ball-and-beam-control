@@ -495,10 +495,7 @@ by introducing a solution that directly addresses the static friction,
 this issue is solved by a low-pass filter on the reference input position,
 as described in detail in the following section.
 
-
-\section{Question E}
-
-\subsection{Improving Performance with Input Pre-Filtering}
+\section{Question E - Improving Performance}
 
 The frequency response of the controller designed in Part C shows that the
 main limit on how aggressive we can make the controller is the peak voltage
@@ -507,7 +504,6 @@ response faster, but it also raises the peak voltage. To get around this
 limit, we first find how the peak voltage depends on the design parameters,
 and then change the reference input to lower it.
 
-\subsubsection*{Relating Voltage to the Closed-Loop Response}
 
 From the block diagram, the system output is
 \begin{equation}
@@ -530,8 +526,6 @@ Equation~\eqref{eq:voltage} gives the voltage the motor needs for any
 choice of $\omega_n$, $\zeta$, and reference input. We can simulate it
 directly to find the peak voltage.
 
-\subsubsection*{Low-Pass Filtering the Reference}
-
 A step input changes instantly, so its frequency content extends to very high
 frequencies. Those high-frequency components force the controller to react
 sharply, and that is what produces the voltage spike. If we smooth the step
@@ -549,9 +543,7 @@ A larger $\tau$ filters more heavily. The filtered step reference is then
   R(s) = \frac{1}{s}\cdot\frac{1}{1+\tau s}.
 \end{equation}
 
-\subsubsection*{Selecting $\omega_n$ and $\tau$}
-
-In Part C we chose $\zeta = 0.99$. This is essentially critical damping
+In Part C we chose $\zeta = 0.97$. This is essentially critical damping
 ($\zeta = 1$), so we fix $\zeta = 1$ here. That leaves two parameters,
 $\omega_n$ and $\tau$, which we can sweep together to see how each affects the
 peak voltage. The results are shown in Figure~\ref{fig:vpeak_wn_tau}.
@@ -569,14 +561,21 @@ much higher $\omega_n$ without exceeding the voltage limit. Past a certain
 point, though, the extra filtering buys little additional $\omega_n$ and only
 slows the response. We therefore pick the point at the corner of the curve,
 where we get most of the gain in $\omega_n$ for a small $\tau$:
-$\omega_n = \text{XX}~\text{rad/s}$ and $\tau = \text{XX}~\text{s}$. % TODO
+$\omega_n = 2.289~\text{rad/s}$ and $\tau = 0.765~\text{s}$.
 
-\subsubsection*{Results}
-
-Simulating the system in Simulink % TODO: confirm tool
+Simulating the system in Simulink
 with these parameters shows a large improvement over the Part C design: the
-settling time is $3.77~\text{s}$ and the overshoot is $5.15\%$.
+settling time is $3.77~\text{s}$ and the overshoot is $5.15\%$ as seen in figure
+\ref{fig:e-sim-filt}.
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/e-simulink-filt.png}
+  \caption{Final Controller Step Response over multiple periods}
+  \label{fig:e-sim-filt}
+\end{figure}
+
+The response of this system on the physical system:
 
 \begin{figure}[H]
   \centering
