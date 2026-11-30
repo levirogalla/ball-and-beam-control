@@ -14,8 +14,8 @@
 ```latex
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.92\textheight, angle=90]{diagrams/lab3_block_diagram.pdf}
-  \caption{Cascaded digital control system block diagram for the final Lab 3 ball-and-beam controller.}
+  \includegraphics[angle=90, height=0.80\textheight, width=\textwidth, keepaspectratio]{diagrams/lab3_block_diagram.pdf}
+  \caption{Cascaded digital control system block diagram for the final Lab~3 ball-and-beam controller.}
   \label{fig:lab3-block-diagram}
 \end{figure}
 ```

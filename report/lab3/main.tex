@@ -106,6 +106,18 @@ where $p_{\mathrm{angle}}$ and $p_{\mathrm{ball}}$ are the averaged 14-bit ADC c
 
 \clearpage
 
+\section*{System Block Diagram}
+Figure~\ref{fig:lab3-block-diagram} presents the complete cascaded digital control system block diagram corresponding to the final Lab~3 Arduino implementation (\texttt{APP\_STATE\_BALL\_CONTROL}, \texttt{USE\_CUSTOM\_BALL\_CONTROLLER = 1}, $T_s = 0.5\ \mathrm{ms}$), including all discrete-time controllers, input low-pass pre-filtering, nonlinearities, sample-and-hold/ADC interfaces, sensor scaling, and the continuous-time physical apparatus.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[angle=90, height=0.80\textheight, width=\textwidth, keepaspectratio]{diagrams/lab3_block_diagram.pdf}
+  \caption{Cascaded digital control system block diagram for the final Lab~3 ball-and-beam controller.}
+  \label{fig:lab3-block-diagram}
+\end{figure}
+
+\clearpage
+
 \section{Question A}
 
 Contrasting the last two lab reports, this report will focus on the outer loop of the system and its controller,
@@ -259,7 +271,7 @@ the disturbance is added upstream of the plant but downstream of
 the outer-loop controller:
 
 \begin{equation}
-  e_{ss} = \lim{s \to 0} s (-\frac{P(s)}{1+C(s)P(s)} \frac{d_0}{s}) = -\frac{d_0}{C(0)}
+  e_{ss} = \lim_{s \to 0} s (-\frac{P(s)}{1+C(s)P(s)} \frac{d_0}{s}) = -\frac{d_0}{C(0)}
   \label{eq:b-disturbance}
 \end{equation}
 
@@ -515,7 +527,7 @@ peak voltage. The results are shown in Figure~\ref{fig:vpeak_wn_tau}.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\linewidth]{peak_voltage_vs_wn_tau.png} % TODO: your file name
+  \includegraphics[width=0.75\linewidth]{e-peak-voltage-vs-wn-tau.png} % TODO: your file name
   \caption{Peak motor voltage as a function of natural frequency $\omega_n$
     and pre-filter time constant $\tau$, with $\zeta = 1$.}
   \label{fig:vpeak_wn_tau}
