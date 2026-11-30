@@ -61,6 +61,50 @@
   \vspace*{\fill}
 \end{center}
 \clearpage
+\section*{Labs 1 and 2 Parameters}
+The following table summarizes the essential system parameters and calibration values obtained from Labs~1 and~2 that are used in Lab~3. The $K_1$ and $\tau$ values from the $K_p = -28$ trial in Lab~1 are carried forward into the motor model.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \caption{Essential system parameters and calibration values from Labs~1 and~2}
+  \label{tab:lab1-2-parameters}
+  \begin{tabular}{p{0.27\textwidth} p{0.34\textwidth} p{0.31\textwidth}}
+    \toprule
+    \textbf{Parameter} & \textbf{Value} & \textbf{Units / Notes} \\
+    \midrule
+    Motor gain $K_1$ ($K_p = -28$) & $-1.8906$ & $\mathrm{rad/(V\,s)}$; unchanged from Lab~1 (also $-1.6413$ at $K_p=-25$, $-1.8103$ at $K_p=-30$) \\
+    Motor time constant $\tau$ ($K_p = -28$) & $0.018107$ & $\mathrm{s}$; unchanged from Lab~1 (also $0.019909$ at $K_p=-25$, $0.018144$ at $K_p=-30$) \\
+    Stiction (original, Lab~1) & $v_+ = +0.120$, \newline $v_- = -0.101$ & $\mathrm{V}$; measured before attaching the beam \\
+    Stiction (revised, Lab~2) & $v_+ = -0.1034$ (CW), \newline $v_- = -0.5763$ (CCW) & $\mathrm{V}$; revised after attaching the beam and ball; unchanged in Lab~3 \\
+    Gear angle scaling ($m_\theta, b_\theta$) & $m_\theta = -3.66300473 \times 10^{-4}$, \newline $b_\theta = 1.79615437$ & $\mathrm{rad/count}$, $\mathrm{rad}$; revised from Lab~1/2 ($-3.59453251 \times 10^{-4}$, $1.75789534$) \\
+    Ball position scaling ($m_y, b_y$) & $m_y = 2.44644 \times 10^{-5}$, \newline $b_y = 5.24810 \times 10^{-3}$ & $\mathrm{m/count}$, $\mathrm{m}$; revised from Lab~2 ($1.0875 \times 10^{-5}$, $4.7431 \times 10^{-3}$) \\
+    Inner-loop controller (continuous) & $C_{\mathrm{in}}(s) = \dfrac{-2.452s - 135.4}{s + 24.95}$ & Unchanged from Lab~2 \\[6pt]
+    Inner-loop controller (discrete) & $C_{\mathrm{in}}[z] = \dfrac{-4.9717z + 4.8363}{2.012475z - 1.987525}$ & Bilinear transform at $T = 0.0005\ \mathrm{s}$; unchanged from Lab~2 \\[4pt]
+    Sampling interval $T$ & $0.0005$ ($500\ \mu\mathrm{s}$) & $\mathrm{s}$ ($f_s = 2\ \mathrm{kHz}$); unchanged from Labs~1 and~2 \\
+    Gear-to-beam gain $K_2$ & $0.0609$ & $\mathrm{rad/rad}$ ($\Phi(s)/\Theta(s) = K_2$); given in lab manual \\
+    Beam-to-ball gain $K_3$ & $-4.25$ & $\mathrm{m/(s^2\,rad)}$ ($Y(s)/\Phi(s) = K_3/s^2$); revised from Lab~2 experimental value ($-0.14484227$) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Using the current scaling coefficients, the sensor conversions implemented on the Arduino are
+\[
+  \theta = -3.66300473 \times 10^{-4}\,p_{\mathrm{angle}} + 1.79615437 \ \mathrm{rad}, \qquad
+  y = 2.44644 \times 10^{-5}\,p_{\mathrm{ball}} + 5.24810 \times 10^{-3} \ \mathrm{m},
+\]
+where $p_{\mathrm{angle}}$ and $p_{\mathrm{ball}}$ are the averaged 14-bit ADC counts for the motor potentiometer and ball position sensor, respectively.
+
+\subsection*{Justifications for Revised Values}
+\begin{itemize}
+  \item \textbf{Stiction (Lab~1 to Lab~2):} Attaching the beam and placing the ball on it added an asymmetric gravitational load that assists clockwise motion and opposes counter-clockwise motion, requiring the stiction offsets to be re-measured in Lab~2. These revised values remain unchanged in Lab~3.
+  \item \textbf{Gear angle scaling:} The motor potentiometer slope and intercept were recalibrated after attaching the beam to eliminate a zero-angle offset so that $\theta = 0\ \mathrm{rad}$ accurately aligns with the horizontal beam position.
+  \item \textbf{Ball position scaling:} The ball position sensor was recalibrated during Lab~3 using the 14-bit ADC readings so that measured raw counts accurately map to the physical ball position along the beam.
+  \item \textbf{Beam-to-ball gain $K_3$:} The experimentally measured value from Lab~2 ($K_3 = -0.14484227$) was unfit for modelling the real system dynamics, so the instructor-provided approximation ($K_3 = -4.25$) was adopted for outer-loop modelling and controller design.
+\end{itemize}
+
+\clearpage
 
 \section{Question A}
 
@@ -420,6 +464,85 @@ Figure \ref{fig:d-response-close} shows a closer view of the response.
 
 \section{Question E}
 
+\subsection{Improving Performance with Input Pre-Filtering}
+
+The frequency response of the controller designed in Part C shows that the
+main limit on how aggressive we can make the controller is the peak voltage
+the motor needs. Increasing the natural frequency $\omega_n$ makes the
+response faster, but it also raises the peak voltage. To get around this
+limit, we first find how the peak voltage depends on the design parameters,
+and then change the reference input to lower it.
+
+\subsubsection*{Relating Voltage to the Closed-Loop Response}
+
+From the block diagram, the system output is
+\begin{equation}
+  Y(s) = V(s)\,P(s)\,K(s),
+\end{equation}
+where $V(s)$ is the motor voltage, $P(s)$ is the motor plant, and $K(s)$
+contains the blocks that convert motor angle to the output $Y$. Rearranging
+for the voltage gives
+\begin{equation}
+  V(s) = \frac{Y(s)}{P(s)\,K(s)}.
+\end{equation}
+The output is also given by the closed-loop model, $Y(s) = T(s)\,R(s)$, where
+$T(s)$ is the closed-loop transfer function and $R(s)$ is the reference input.
+Substituting this in,
+\begin{equation}
+  V(s) = \frac{T(s)\,R(s)}{P(s)\,K(s)}.
+  \label{eq:voltage}
+\end{equation}
+Equation~\eqref{eq:voltage} gives the voltage the motor needs for any
+choice of $\omega_n$, $\zeta$, and reference input. We can simulate it
+directly to find the peak voltage.
+
+\subsubsection*{Low-Pass Filtering the Reference}
+
+A step input changes instantly, so its frequency content extends to very high
+frequencies. Those high-frequency components force the controller to react
+sharply, and that is what produces the voltage spike. If we smooth the step
+before it reaches the controller, the system is asked for a more gradual
+change and the peak voltage drops.
+
+The simplest way to do this is to pass the reference through a first-order
+low-pass filter,
+\begin{equation}
+  F(s) = \frac{1}{1 + \tau s},
+\end{equation}
+where the time constant $\tau$ sets the cutoff frequency $\omega_c = 1/\tau$.
+A larger $\tau$ filters more heavily. The filtered step reference is then
+\begin{equation}
+  R(s) = \frac{1}{s}\cdot\frac{1}{1+\tau s}.
+\end{equation}
+
+\subsubsection*{Selecting $\omega_n$ and $\tau$}
+
+In Part C we chose $\zeta = 0.99$. This is essentially critical damping
+($\zeta = 1$), so we fix $\zeta = 1$ here. That leaves two parameters,
+$\omega_n$ and $\tau$, which we can sweep together to see how each affects the
+peak voltage. The results are shown in Figure~\ref{fig:vpeak_wn_tau}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.75\linewidth]{peak_voltage_vs_wn_tau.png} % TODO: your file name
+  \caption{Peak motor voltage as a function of natural frequency $\omega_n$
+    and pre-filter time constant $\tau$, with $\zeta = 1$.}
+  \label{fig:vpeak_wn_tau}
+\end{figure}
+
+The plot shows that even a small amount of filtering lets the system use a
+much higher $\omega_n$ without exceeding the voltage limit. Past a certain
+point, though, the extra filtering buys little additional $\omega_n$ and only
+slows the response. We therefore pick the point at the corner of the curve,
+where we get most of the gain in $\omega_n$ for a small $\tau$:
+$\omega_n = \text{XX}~\text{rad/s}$ and $\tau = \text{XX}~\text{s}$. % TODO
+
+\subsubsection*{Results}
+
+Simulating the system in Simulink % TODO: confirm tool
+with these parameters shows a large improvement over the Part C design: the
+settling time is $3.77~\text{s}$ and the overshoot is $5.15\%$.
+
 
 \begin{figure}[H]
   \centering
@@ -436,6 +559,12 @@ Figure \ref{fig:e-response-close} shows a closer view of the response.
   \caption{Final Controller Step Response over few periods}
   \label{fig:e-response-close}
 \end{figure}
+
+\clearpage
+\section*{References}
+\begin{enumerate}
+  \item S. Livera, \emph{MTE 484: Digital Control Systems --- Lab 3: Design of the Outer Loop Controller}, Fall 2026.
+\end{enumerate}
 
 \clearpage
 \section{Appendices}
