@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  29 NOV 2026 22:30
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  29 NOV 2026 23:22
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -486,55 +486,66 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.147 
-       <./figures/a-system-model-sample-ctrler.png> <./figures/a-system-model-sample-ctrler-performance.png> <./figures/a-system-model-sample-ctrler-performance-zoomed.png>] [4]
-<figures/c-outer-loop-controller-design.jpeg, id=85, 1648.1575pt x 1726.45pt>
-File: figures/c-outer-loop-controller-design.jpeg Graphic file (type jpg)
-<use figures/c-outer-loop-controller-design.jpeg>
-Package pdftex.def Info: figures/c-outer-loop-controller-design.jpeg  used on input line 258.
-(pdftex.def)             Requested size: 328.82707pt x 344.44089pt.
- [5] [6 <./figures/c-outer-loop-controller-design.jpeg>]
-<figures/c-outer-controller-response.png, id=105, 528.47438pt x 331.73938pt>
-File: figures/c-outer-controller-response.png Graphic file (type png)
-<use figures/c-outer-controller-response.png>
-Package pdftex.def Info: figures/c-outer-controller-response.png  used on input line 302.
-(pdftex.def)             Requested size: 328.82707pt x 206.41531pt.
-<figures/c-outer-controller-response-voltage.png, id=106, 525.965pt x 328.72812pt>
-File: figures/c-outer-controller-response-voltage.png Graphic file (type png)
-<use figures/c-outer-controller-response-voltage.png>
-Package pdftex.def Info: figures/c-outer-controller-response-voltage.png  used on input line 309.
-(pdftex.def)             Requested size: 328.82707pt x 205.52478pt.
- [7
+       <./figures/a-system-model-sample-ctrler.png> <./figures/a-system-model-sample-ctrler-performance.png> <./figures/a-system-model-sample-ctrler-performance-zoomed.png>]
+<figures/b-response.png, id=70, 602.25pt x 372.39125pt>
+File: figures/b-response.png Graphic file (type png)
+<use figures/b-response.png>
+Package pdftex.def Info: figures/b-response.png  used on input line 182.
+(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
+ [4
 pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.319 \begin{equation}
-                      
+l.194 \end{equation}
+                     <./figures/b-response.png>] [5]
+<figures/c-outer-loop-controller-design.jpeg, id=99, 1648.1575pt x 1726.45pt>
+File: figures/c-outer-loop-controller-design.jpeg Graphic file (type jpg)
+<use figures/c-outer-loop-controller-design.jpeg>
+Package pdftex.def Info: figures/c-outer-loop-controller-design.jpeg  used on input line 308.
+(pdftex.def)             Requested size: 328.82707pt x 344.44089pt.
+ [6] [7 <./figures/c-outer-loop-controller-design.jpeg>]
+<figures/c-outer-controller-response.png, id=119, 528.47438pt x 331.73938pt>
+File: figures/c-outer-controller-response.png Graphic file (type png)
+<use figures/c-outer-controller-response.png>
+Package pdftex.def Info: figures/c-outer-controller-response.png  used on input line 352.
+(pdftex.def)             Requested size: 328.82707pt x 206.41531pt.
+<figures/c-outer-controller-response-voltage.png, id=120, 525.965pt x 328.72812pt>
+File: figures/c-outer-controller-response-voltage.png Graphic file (type png)
+<use figures/c-outer-controller-response-voltage.png>
+Package pdftex.def Info: figures/c-outer-controller-response-voltage.png  used on input line 359.
+(pdftex.def)             Requested size: 328.82707pt x 205.52478pt.
+ [8
 pdfTeX warning (ext4): destination with the same identifier (name{figure.7}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.319 \begin{equation}
-                       <./figures/c-outer-controller-response.png> <./figures/c-outer-controller-response-voltage.png>]
-<figures/c-disc-response.png, id=119, 527.47063pt x 311.66437pt>
-File: figures/c-disc-response.png Graphic file (type png)
-<use figures/c-disc-response.png>
-Package pdftex.def Info: figures/c-disc-response.png  used on input line 330.
-(pdftex.def)             Requested size: 328.82707pt x 194.2904pt.
-<figures/c-disc-voltage.png, id=120, 529.98pt x 315.1775pt>
-File: figures/c-disc-voltage.png Graphic file (type png)
-<use figures/c-disc-voltage.png>
-Package pdftex.def Info: figures/c-disc-voltage.png  used on input line 337.
-(pdftex.def)             Requested size: 328.82707pt x 195.5523pt.
- [8
+l.369 \begin{equation}
+                      
 pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.348 \end{align*}
-                  
+l.369 \begin{equation}
+                       <./figures/c-outer-controller-response.png> <./figures/c-outer-controller-response-voltage.png>]
+<figures/c-disc-response.png, id=133, 527.47063pt x 311.66437pt>
+File: figures/c-disc-response.png Graphic file (type png)
+<use figures/c-disc-response.png>
+Package pdftex.def Info: figures/c-disc-response.png  used on input line 380.
+(pdftex.def)             Requested size: 328.82707pt x 194.2904pt.
+<figures/c-disc-voltage.png, id=134, 529.98pt x 315.1775pt>
+File: figures/c-disc-voltage.png Graphic file (type png)
+<use figures/c-disc-voltage.png>
+Package pdftex.def Info: figures/c-disc-voltage.png  used on input line 387.
+(pdftex.def)             Requested size: 328.82707pt x 195.5523pt.
+ [9
 pdfTeX warning (ext4): destination with the same identifier (name{figure.9}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.348 \end{align*}
-                   <./figures/c-disc-response.png> <./figures/c-disc-voltage.png>] [9] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
+l.398 \end{align*}
+                  
+pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.398 \end{align*}
+                   <./figures/c-disc-response.png> <./figures/c-disc-voltage.png>] [10] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
@@ -543,17 +554,17 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2849433154D18DC8386A0E95CA29B6D7;288.
  ) 
 Here is how much of TeX's memory you used:
- 12276 strings out of 474486
- 191361 string characters out of 5743755
+ 12291 strings out of 474486
+ 191665 string characters out of 5743755
  1936542 words of memory out of 5000000
- 34378 multiletter control sequences out of 15000+600000
+ 34387 multiletter control sequences out of 15000+600000
  564226 words of font info for 59 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,8n,79p,637b,474s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (10 pages, 1042371 bytes).
+Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (11 pages, 1075196 bytes).
 PDF statistics:
- 189 PDF objects out of 1000 (max. 8388607)
- 37 named destinations out of 1000 (max. 500000)
- 85 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 203 PDF objects out of 1000 (max. 8388607)
+ 43 named destinations out of 1000 (max. 500000)
+ 90 words of extra memory for PDF output out of 10000 (max. 10000000)
 

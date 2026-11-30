@@ -174,8 +174,58 @@ Then the Z-transform can be applied to convert it to the sampling domain:
   u[k] = 0.99875078076u[k - 1] - 6.9962398501e[k] + 6.9950156152e[k-1]
 \end{equation}
 
+After being implemented in code and tested on the physical system, figure \ref{fig:b-response}
+shows the step response to an alternating square wave, as described in the lab manual.
 
-% input the real system response with the sample controller here
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/b-response.png}
+  \caption{Sample Controller Step Response on physical system}
+  \label{fig:b-response}
+\end{figure}
+
+There are two issues with the above chart that can be easily spotted: the large steady-state error,
+and the lack of symmetry in the response. The existence of steady-state error (which is
+not present in the simulated model) can be explained using the Final Value Theorem (FVT), which
+states the following formula to be true:
+
+\begin{equation}
+  \lim_{t \to \inf} f(t) = \lim_{s \to 0} sF(s)
+\end{equation}
+
+Which can be used to solve for the steady state error of the system:
+
+\begin{equation}
+  \lim_{t \to \inf} e(t) = e_{ss} = \lim_{s \to 0} sE(s)
+\end{equation}
+\begin{equation}
+  e_{ss} = \lim_{s \to 0} s\frac{1}{1+C(s)P(s)} \frac{r_0}{s} = 0
+\end{equation}
+
+Where $r_0$ is the value multiplied by the unit step (so $0.15$ or $0.25$,
+for this lab session). When there is an integrator in the plant,
+the plant goes to infinity as $s$ approaches zero, which causes
+the overall error equation to go to zero; this is steady-state error.
+\par
+However, when a disturbance is inputted into the system upstream
+of the plant's integrators, it makes it impossible for the integrators
+to deal with it. It therefore is added to the final steady-state
+error value, as shown in equation \ref{eq:b-disturbance}, where
+the disturbance is added upstream of the plant but downstream of
+the outer-loop controller:
+
+\begin{equation}
+  e_{ss} = \lim{s \to 0} s (-\frac{P(s)}{1+C(s)P(s)} \frac{d_0}{s}) = -\frac{d_0}{C(0)}
+  \label{eq:b-disturbance}
+\end{equation}
+
+Where $d_0$ is the disturbance that multiplies by the unit step. As
+can be seen, there is steady state error caused by the disturbance.\par
+In the physical system being used, the disturbance can be anything that causes
+the plant to act unaccordingly, such as the inner-loop controller being unable
+to accurately set the actual angle of the motor. For this reason,
+the beam angle will be off, and the ball will not move to its
+intended position. \par
 
 \section{Question C}
 
