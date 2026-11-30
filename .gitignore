@@ -1,9 +1,15 @@
 .pm
 
 # LaTeX auxiliary and log files:
-report/aux_files/*
-!report/aux_files/.gitkeep
-report/output/*.synctex.gz
+report/**/aux_files/*
+!report/**/aux_files/.gitkeep
+report/**/*.aux
+report/**/*.fdb_latexmk
+report/**/*.fls
+report/**/*.log
+report/**/*.out
+report/**/*.synctex.gz
+report/**/*.toc
 
 .clangd
 
