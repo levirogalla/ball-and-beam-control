@@ -7,6 +7,9 @@
 #include <cstdint>
 
 #define ISR_PERIOD_US 500
+
+#define USE_CUSTOM_BALL_CONTROLLER 1
+
 // ================== Pins ==================
 int MOT_PIN = A0; // motor angle sensor
 int BAL_PIN = A1; // ball position sensor
@@ -14,7 +17,8 @@ int BAL_PIN = A1; // ball position sensor
 int PWM_PIN = D9; // motor PWM
 int DIR_PIN = D8; // direction
 
-typedef enum {
+typedef enum
+{
   APP_STATE_CALCULATE_OVERSHOOT,
   APP_STATE_CALCULATE_STICKTION,
   APP_STATE_SINE_WAVE,
@@ -73,7 +77,8 @@ void loop()
     motor_controller_enable(true);
     theta_desired_set(0.7 * calculate_square_wave(2000, 0.5, 0.0f));
     break;
-  case APP_STATE_CHARACTERIZE_BALL_SENSOR: {
+  case APP_STATE_CHARACTERIZE_BALL_SENSOR:
+  {
     motor_controller_enable(true);
     float theta =
         0.3 * (0.5 * (calculate_square_wave(13 * 1000, 0.1, 0.0f) + 1) -
@@ -81,31 +86,48 @@ void loop()
     theta_desired_set(theta);
     break;
   }
-  case APP_STATE_GRAVITY_THING: {
+  case APP_STATE_GRAVITY_THING:
+  {
     motor_controller_enable(true);
 
     uint32_t elapsed_us = micros() - logging_start_us;
-    if (elapsed_us < 5e6) {
+    if (elapsed_us < 5e6)
+    {
       theta_desired_set(0.0);
-    } else if (elapsed_us < 15e6) {
+    }
+    else if (elapsed_us < 15e6)
+    {
       theta_desired_set(0.2);
-    } else if (elapsed_us < 25e6) {
+    }
+    else if (elapsed_us < 25e6)
+    {
       theta_desired_set(-0.2);
-    } else if (elapsed_us < 35e6) {
+    }
+    else if (elapsed_us < 35e6)
+    {
       theta_desired_set(0.3);
-    } else if (elapsed_us < 45e6) {
+    }
+    else if (elapsed_us < 45e6)
+    {
       theta_desired_set(-0.3);
-    } else if (elapsed_us < 55e6) {
+    }
+    else if (elapsed_us < 55e6)
+    {
       theta_desired_set(0.4);
-    } else if (elapsed_us < 65e6) {
+    }
+    else if (elapsed_us < 65e6)
+    {
       theta_desired_set(-0.4);
-    } else {
+    }
+    else
+    {
       theta_desired_set(0.0);
     }
 
     break;
   }
-  case APP_STATE_BALL_CONTROL: {
+  case APP_STATE_BALL_CONTROL:
+  {
     // set pos_desired to alternate between 0.10 - 0.25, period 20s
     pos_desired_set(0.175 + 0.075 * calculate_square_wave(20000, 0.5, 0.0f));
 
@@ -123,6 +145,7 @@ void loop()
   }
 
   float angle = pot_angle_read_eng();
+  float dist = sense_distance_read_eng();
   Serial.print(sample);
   Serial.print(", ");
   Serial.print(micros() - logging_start_us);
@@ -133,8 +156,9 @@ void loop()
   Serial.print(", ");
   Serial.print(angle, 5);
   Serial.print(", ");
-  Serial.println(sense_distance_read_eng(), 8);
-  Serial.println(pot_angle_read_raw());
+  Serial.print(pos_desired_get(), 5);
+  Serial.print(", ");
+  Serial.println(dist, 8);
 }
 
 // ================== Control ISR ==================
@@ -143,7 +167,13 @@ static float controller_init_state = 0;
 // // one state: @Levi if you could figure that out that'd be dope thx
 // static float ball_controller_init_error = 0;
 // static float ball_controller_init_output = 0;
+#if USE_CUSTOM_BALL_CONTROLLER
+static float ball_controller_init_state0 = 0;
+static float ball_controller_init_state1 = 0;
+static float ball_controller_init_state2 = 0;
+#else
 static float ball_controller_init_state = 0;
+#endif
 void interval_control_code(void)
 {
   sample++;
@@ -159,13 +189,22 @@ void interval_control_code(void)
     s_app_state = APP_STATE_ESTOP;
   }
 
-  if (ball_controller_enabled()) {
+  if (ball_controller_enabled())
+  {
     float pos_desired = pos_desired_get();
+#if USE_CUSTOM_BALL_CONTROLLER
+    float angle_desired = custom_ball_controller_position_to_motor_angle(
+        pos_desired, position, &ball_controller_init_state0,
+        &ball_controller_init_state1, &ball_controller_init_state2);
+    theta_desired_set(angle_desired);
+#else
     float angle_desired = ball_controller_position_to_motor_angle(
         pos_desired, position, &ball_controller_init_state);
     theta_desired_set(angle_desired);
+#endif
   }
-  if (motor_controller_enabled()) {
+  if (motor_controller_enabled())
+  {
     float theta_desired = theta_desired_saturated_get();
     motor_voltage_no_stick_set(motor_controller_theta_to_volt_1(
         theta_desired, angle, &controller_init_state));

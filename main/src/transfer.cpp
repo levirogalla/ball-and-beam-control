@@ -16,6 +16,18 @@
 #define DISTANCE_CONTROLLER_FIRST_ORDER_G0 6.995016f
 #define DISTANCE_CONTROLLER_FIRST_ORDER_G1 -6.99624f
 
+#define LPF_FIRST_ORDER_F0 -3059.0f
+#define LPF_FIRST_ORDER_F1 3061.0f
+#define LPF_FIRST_ORDER_G0 1.0f
+#define LPF_FIRST_ORDER_G1 1.0f
+
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F0 0.96612477f
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F1 -1.9658257f
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2 1.0f
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G0 3.0121887f
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G1 -0.0013367403f
+#define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G2 -3.0135254f
+
 #define BALL_CONTROLLER_PREVIOUS_OUTPUT_COEFF 0.99875078076f
 #define BALL_CONTROLLER_CURRENT_ERROR_COEFF -6.9962398501f
 #define BALL_CONTROLLER_PREVIOUS_ERROR_COEFF 6.9950156152f
@@ -30,13 +42,15 @@ float sense_distance_raw_to_m(int v)
   return (float)v * DISTANCE_SLOPE + DISTANCE_INTERCEPT;
 }
 
-float motor_controller_theta_to_volt_0(float theta_target, float theta) {
+float motor_controller_theta_to_volt_0(float theta_target, float theta)
+{
   float err = theta_target - theta;
   return err * MOTOR_CONTROLLER_KP;
 }
 
 float motor_controller_theta_to_volt_1(float theta_target, float theta,
-                                       float *previous_state) {
+                                       float *previous_state)
+{
   float err = theta_target - theta;
   float state = err - (MOTOR_CONTROLLER_FIRST_ORDER_F0 /
                        MOTOR_CONTROLLER_FIRST_ORDER_F1) *
@@ -51,7 +65,8 @@ float motor_controller_theta_to_volt_1(float theta_target, float theta,
 }
 
 float ball_controller_position_to_motor_angle(float dist_target, float dist,
-                                              float *previous_state) {
+                                              float *previous_state)
+{
   float err = dist_target - dist;
   float state = err - (DISTANCE_CONTROLLER_FIRST_ORDER_F0 /
                        DISTANCE_CONTROLLER_FIRST_ORDER_F1) *
@@ -63,6 +78,46 @@ float ball_controller_position_to_motor_angle(float dist_target, float dist,
              DISTANCE_CONTROLLER_FIRST_ORDER_F1) *
                 *previous_state;
   *previous_state = state;
+  return u;
+}
+
+static float input_lowpass_filter(float in, float *previous_state)
+{
+  float state =
+      in - (LPF_FIRST_ORDER_F0 / LPF_FIRST_ORDER_F1) * *previous_state;
+  float u = (LPF_FIRST_ORDER_G1 / LPF_FIRST_ORDER_F1) * state +
+            (LPF_FIRST_ORDER_G0 / LPF_FIRST_ORDER_F1) * *previous_state;
+  *previous_state = state;
+  return u;
+}
+
+float custom_ball_controller_position_to_motor_angle(float dist_target,
+                                                     float dist,
+                                                     float *previous_state0,
+                                                     float *previous_state1,
+                                                     float *previous_state2)
+{
+  float dist_target_filt = input_lowpass_filter(dist_target, previous_state2);
+  float err = dist_target_filt - dist;
+  /* previous_state[0] = state[k-1], previous_state[1] = state[k-2] */
+  float state = err -
+                (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F1 /
+                 CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                    *previous_state0 -
+                (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F0 /
+                 CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                    *previous_state1;
+  float u = (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G2 /
+             CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                state +
+            (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G1 /
+             CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                *previous_state0 +
+            (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G0 /
+             CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                *previous_state1;
+  *previous_state1 = *previous_state0;
+  *previous_state0 = state;
   return u;
 }
 
