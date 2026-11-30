@@ -8,7 +8,7 @@
 
 #define ISR_PERIOD_US 500
 
-#define USE_CUSTOM_BALL_CONTROLLER 1
+#define USE_CUSTOM_BALL_CONTROLLER 2
 
 // ================== Pins ==================
 int MOT_PIN = A0; // motor angle sensor
