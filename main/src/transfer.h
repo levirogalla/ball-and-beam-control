@@ -16,6 +16,12 @@ float motor_controller_theta_to_volt_1(float theta_target, float theta,
 float ball_controller_position_to_motor_angle(float dist_target, float dist,
                                               float *previous_state);
 
+float custom_ball_controller_position_to_motor_angle(float dist_target,
+                                                     float dist,
+                                                     float *previous_state0,
+                                                     float *previous_state1,
+                                                     float *previous_state2);
+
 void motor_controller_enable(bool enable);
 
 bool motor_controller_enabled();
