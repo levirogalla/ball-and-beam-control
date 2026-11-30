@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  30 NOV 2026 00:01
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  30 NOV 2026 00:11
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -583,89 +583,59 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) ha
                                                   \__shipout_drop_firstpage_...
 l.442 \end{align*}
                    <./figures/c-disc-response.png> <./figures/c-disc-voltage.png>]
-
-LaTeX Warning: File `figures/d-response.png' not found on input line 451.
-
-
-c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:451: Package pdftex.def Error: File `figures/d-response.png' not found: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.451 ...th=0.7\textwidth]{figures/d-response.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-
-LaTeX Warning: File `figures/d-response-close.png' not found on input line 460.
-
-
-c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:460: Package pdftex.def Error: File `figures/d-response-close.png' not found: using draft setting.
-
-See the pdftex.def package documentation for explanation.
-Type  H <return>  for immediate help.
- ...                                              
-                                                  
-l.460 ...\textwidth]{figures/d-response-close.png}
-                                                  
-Try typing  <return>  to proceed.
-If that doesn't work, type  X <return>  to quit.
-
-[12
+<figures/d-response.png, id=181, 602.25pt x 372.39125pt>
+File: figures/d-response.png Graphic file (type png)
+<use figures/d-response.png>
+Package pdftex.def Info: figures/d-response.png  used on input line 451.
+(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
+ [12
 pdfTeX warning (ext4): destination with the same identifier (name{figure.11}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.464 
-      ] [13
-pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.494 \end{equation}
-                    ]
+l.485 \end{equation}
+                     <./figures/d-response.png>]
 
-LaTeX Warning: File `peak_voltage_vs_wn_tau.png' not found on input line 527.
+LaTeX Warning: File `peak_voltage_vs_wn_tau.png' not found on input line 518.
 
 
-c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:527: Package pdftex.def Error: File `peak_voltage_vs_wn_tau.png' not found: using draft setting.
+c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:518: Package pdftex.def Error: File `peak_voltage_vs_wn_tau.png' not found: using draft setting.
 
 See the pdftex.def package documentation for explanation.
 Type  H <return>  for immediate help.
  ...                                              
                                                   
-l.527 ...75\linewidth]{peak_voltage_vs_wn_tau.png}
+l.518 ...75\linewidth]{peak_voltage_vs_wn_tau.png}
                                                    % TODO: your file name
 Try typing  <return>  to proceed.
 If that doesn't work, type  X <return>  to quit.
 
-<figures/e-response.png, id=199, 602.25pt x 372.39125pt>
+<figures/e-response.png, id=194, 602.25pt x 372.39125pt>
 File: figures/e-response.png Graphic file (type png)
 <use figures/e-response.png>
-Package pdftex.def Info: figures/e-response.png  used on input line 549.
+Package pdftex.def Info: figures/e-response.png  used on input line 540.
 (pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
-[14] [15
+[13] [14
+pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.544 
+      ]
+<figures/e-response-close.png, id=213, 602.25pt x 372.39125pt>
+File: figures/e-response-close.png Graphic file (type png)
+<use figures/e-response-close.png>
+Package pdftex.def Info: figures/e-response-close.png  used on input line 549.
+(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
+ [15
 pdfTeX warning (ext4): destination with the same identifier (name{figure.13}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.553 
-      ]
-<figures/e-response-close.png, id=216, 602.25pt x 372.39125pt>
-File: figures/e-response-close.png Graphic file (type png)
-<use figures/e-response-close.png>
-Package pdftex.def Info: figures/e-response-close.png  used on input line 558.
-(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
- [16
+l.554 \clearpage
+                
 pdfTeX warning (ext4): destination with the same identifier (name{figure.14}) has been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.563 \clearpage
-                
-pdfTeX warning (ext4): destination with the same identifier (name{figure.15}) has been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.563 \clearpage
-                 <./figures/e-response.png> <./figures/e-response-close.png>] [17
+l.554 \clearpage
+                 <./figures/e-response.png> <./figures/e-response-close.png>] [16
 
 ] (C:\Users\igora\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
 File: lstlang1.sty 2023/02/27 1.9 listings language file
@@ -674,7 +644,7 @@ File: lstlang1.sty 2023/02/27 1.9 listings language file
 ) (C:\Users\igora\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
 File: lstmisc.sty 2023/02/27 1.9 (Carsten Heinz)
 )
-Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 580.
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 571.
  (../../main/main.ino
 LaTeX Font Info:    Trying to load font information for OML+cmr on input line 6.
  (C:\Users\igora\AppData\Local\Programs\MiKTeX\tex/latex/base\omlcmr.fd
@@ -688,9 +658,9 @@ File: omscmr.fd 2023/04/13 v2.5m Standard LaTeX font definitions
 )
 LaTeX Font Info:    Font shape `OMS/cmr/m/n' in size <10.95> not available
 (Font)              Font shape `OMS/cmsy/m/n' tried instead on input line 21.
- [18
+ [17
 
-] [19] [20] [21]) (../../main/src/motor.h [22]) (../../main/src/motor.cpp [23] [24] [25] [26] [27]) (../../main/src/position.h [28]) (../../main/src/position.cpp [29]) (../../main/src/transfer.h [30]
+] [18] [19] [20]) (../../main/src/motor.h [21]) (../../main/src/motor.cpp [22] [23] [24] [25] [26]) (../../main/src/position.h [27]) (../../main/src/position.cpp [28]) (../../main/src/transfer.h [29]
 Overfull \hbox (3.5797pt too wide) in paragraph at lines 27--28
 [][] 
  []
@@ -705,7 +675,7 @@ Overfull \hbox (3.5797pt too wide) in paragraph at lines 29--31
 [][] 
  []
 
-) (../../main/src/transfer.cpp [31] [32] [33]
+) (../../main/src/transfer.cpp [30] [31] [32]
 Overfull \hbox (3.5797pt too wide) in paragraph at lines 131--132
 [][] 
  []
@@ -720,29 +690,36 @@ Overfull \hbox (3.5797pt too wide) in paragraph at lines 133--134
 [][] 
  []
 
-[34]) (../../main/src/geeWhiz/geeWhiz.h) (../../main/src/geeWhiz/geeWhiz.cpp [35]
+[33]) (../../main/src/geeWhiz/geeWhiz.h) (../../main/src/geeWhiz/geeWhiz.cpp [34]
 LaTeX Font Info:    Font shape `OML/cmr/m/it' in size <10.95> not available
 (Font)              Font shape `OML/cmm/m/it' tried instead on input line 19.
-) [36] [37] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
+) [35] [36] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 2E2985B225AB2EAF1FD34FF35CCE65F4;1015.
  ) 
 Here is how much of TeX's memory you used:
- 14332 strings out of 474486
- 225440 string characters out of 5743755
+ 14278 strings out of 474486
+ 223527 string characters out of 5743755
  2203542 words of memory out of 5000000
- 35484 multiletter control sequences out of 15000+600000
+ 35431 multiletter control sequences out of 15000+600000
  568084 words of font info for 74 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,13n,79p,637b,2178s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{figure.15} has been referenced but does not exist, replaced by a fixed one
+
  <C:\Users\igora\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcti1095.pk> <C:\Users\igora\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1095.pk><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmti10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (38 pages, 1466258 bytes).
+Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (37 pages, 1481862 bytes).
 PDF statistics:
- 1428 PDF objects out of 1440 (max. 8388607)
- 936 named destinations out of 1000 (max. 500000)
- 140 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 1425 PDF objects out of 1440 (max. 8388607)
+ 935 named destinations out of 1000 (max. 500000)
+ 145 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -72,19 +72,19 @@ The following table summarizes the essential system parameters and calibration v
   \label{tab:lab1-2-parameters}
   \begin{tabular}{p{0.27\textwidth} p{0.34\textwidth} p{0.31\textwidth}}
     \toprule
-    \textbf{Parameter} & \textbf{Value} & \textbf{Units / Notes} \\
+    \textbf{Parameter}                        & \textbf{Value}                                                            & \textbf{Units / Notes}                                                                                    \\
     \midrule
-    Motor gain $K_1$ ($K_p = -28$) & $-1.8906$ & $\mathrm{rad/(V\,s)}$; unchanged from Lab~1 (also $-1.6413$ at $K_p=-25$, $-1.8103$ at $K_p=-30$) \\
-    Motor time constant $\tau$ ($K_p = -28$) & $0.018107$ & $\mathrm{s}$; unchanged from Lab~1 (also $0.019909$ at $K_p=-25$, $0.018144$ at $K_p=-30$) \\
-    Stiction (original, Lab~1) & $v_+ = +0.120$, \newline $v_- = -0.101$ & $\mathrm{V}$; measured before attaching the beam \\
-    Stiction (revised, Lab~2) & $v_+ = -0.1034$ (CW), \newline $v_- = -0.5763$ (CCW) & $\mathrm{V}$; revised after attaching the beam and ball; unchanged in Lab~3 \\
-    Gear angle scaling ($m_\theta, b_\theta$) & $m_\theta = -3.66300473 \times 10^{-4}$, \newline $b_\theta = 1.79615437$ & $\mathrm{rad/count}$, $\mathrm{rad}$; revised from Lab~1/2 ($-3.59453251 \times 10^{-4}$, $1.75789534$) \\
-    Ball position scaling ($m_y, b_y$) & $m_y = 2.44644 \times 10^{-5}$, \newline $b_y = 5.24810 \times 10^{-3}$ & $\mathrm{m/count}$, $\mathrm{m}$; revised from Lab~2 ($1.0875 \times 10^{-5}$, $4.7431 \times 10^{-3}$) \\
-    Inner-loop controller (continuous) & $C_{\mathrm{in}}(s) = \dfrac{-2.452s - 135.4}{s + 24.95}$ & Unchanged from Lab~2 \\[6pt]
-    Inner-loop controller (discrete) & $C_{\mathrm{in}}[z] = \dfrac{-4.9717z + 4.8363}{2.012475z - 1.987525}$ & Bilinear transform at $T = 0.0005\ \mathrm{s}$; unchanged from Lab~2 \\[4pt]
-    Sampling interval $T$ & $0.0005$ ($500\ \mu\mathrm{s}$) & $\mathrm{s}$ ($f_s = 2\ \mathrm{kHz}$); unchanged from Labs~1 and~2 \\
-    Gear-to-beam gain $K_2$ & $0.0609$ & $\mathrm{rad/rad}$ ($\Phi(s)/\Theta(s) = K_2$); given in lab manual \\
-    Beam-to-ball gain $K_3$ & $-4.25$ & $\mathrm{m/(s^2\,rad)}$ ($Y(s)/\Phi(s) = K_3/s^2$); revised from Lab~2 experimental value ($-0.14484227$) \\
+    Motor gain $K_1$ ($K_p = -28$)            & $-1.8906$                                                                 & $\mathrm{rad/(V\,s)}$; unchanged from Lab~1 (also $-1.6413$ at $K_p=-25$, $-1.8103$ at $K_p=-30$)         \\
+    Motor time constant $\tau$ ($K_p = -28$)  & $0.018107$                                                                & $\mathrm{s}$; unchanged from Lab~1 (also $0.019909$ at $K_p=-25$, $0.018144$ at $K_p=-30$)                \\
+    Stiction (original, Lab~1)                & $v_+ = +0.120$, \newline $v_- = -0.101$                                   & $\mathrm{V}$; measured before attaching the beam                                                          \\
+    Stiction (revised, Lab~2)                 & $v_+ = -0.1034$ (CW), \newline $v_- = -0.5763$ (CCW)                      & $\mathrm{V}$; revised after attaching the beam and ball; unchanged in Lab~3                               \\
+    Gear angle scaling ($m_\theta, b_\theta$) & $m_\theta = -3.66300473 \times 10^{-4}$, \newline $b_\theta = 1.79615437$ & $\mathrm{rad/count}$, $\mathrm{rad}$; revised from Lab~1/2 ($-3.59453251 \times 10^{-4}$, $1.75789534$)   \\
+    Ball position scaling ($m_y, b_y$)        & $m_y = 2.44644 \times 10^{-5}$, \newline $b_y = 5.24810 \times 10^{-3}$   & $\mathrm{m/count}$, $\mathrm{m}$; revised from Lab~2 ($1.0875 \times 10^{-5}$, $4.7431 \times 10^{-3}$)   \\
+    Inner-loop controller (continuous)        & $C_{\mathrm{in}}(s) = \dfrac{-2.452s - 135.4}{s + 24.95}$                 & Unchanged from Lab~2                                                                                      \\[6pt]
+    Inner-loop controller (discrete)          & $C_{\mathrm{in}}[z] = \dfrac{-4.9717z + 4.8363}{2.012475z - 1.987525}$    & Bilinear transform at $T = 0.0005\ \mathrm{s}$; unchanged from Lab~2                                      \\[4pt]
+    Sampling interval $T$                     & $0.0005$ ($500\ \mu\mathrm{s}$)                                           & $\mathrm{s}$ ($f_s = 2\ \mathrm{kHz}$); unchanged from Labs~1 and~2                                       \\
+    Gear-to-beam gain $K_2$                   & $0.0609$                                                                  & $\mathrm{rad/rad}$ ($\Phi(s)/\Theta(s) = K_2$); given in lab manual                                       \\
+    Beam-to-ball gain $K_3$                   & $-4.25$                                                                   & $\mathrm{m/(s^2\,rad)}$ ($Y(s)/\Phi(s) = K_3/s^2$); revised from Lab~2 experimental value ($-0.14484227$) \\
     \bottomrule
   \end{tabular}
 \end{table}
@@ -451,15 +451,6 @@ Figure \ref{fig:d-response} is the implementation of the above discrete outer-lo
   \includegraphics[width=0.7\textwidth]{figures/d-response.png}
   \caption{Designed Controller Step Response over multiple periods}
   \label{fig:d-response}
-\end{figure}
-
-Figure \ref{fig:d-response-close} shows a closer view of the response.
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.7\textwidth]{figures/d-response-close.png}
-  \caption{Designed Controller Step Response over few periods}
-  \label{fig:d-response-close}
 \end{figure}
 
 \section{Question E}
