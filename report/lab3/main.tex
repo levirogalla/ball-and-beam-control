@@ -501,7 +501,9 @@ main limit on how aggressive we can make the controller is the peak voltage
 the motor needs. Increasing the natural frequency $\omega_n$ makes the
 response faster, but it also raises the peak voltage. To get around this
 limit, we first find how the peak voltage depends on the design parameters,
-and then change the reference input to lower it.
+and then change the reference input to lower it. Since the porportional gain
+provided by this controller is much more aggressive, we do not need to account
+for ball stiction because small error are amplified more.
 
 
 From the block diagram, the system output is
