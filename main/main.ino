@@ -139,10 +139,11 @@ void loop()
 
 // ================== Control ISR ==================
 static float controller_init_state = 0;
-// [Alex] I don't know how to make the error and output into
-// one state: @Levi if you could figure that out that'd be dope thx
-static float ball_controller_init_error = 0;
-static float ball_controller_init_output = 0;
+// // [Alex] I don't know how to make the error and output into
+// // one state: @Levi if you could figure that out that'd be dope thx
+// static float ball_controller_init_error = 0;
+// static float ball_controller_init_output = 0;
+static float ball_controller_init_state = 0;
 void interval_control_code(void)
 {
   sample++;
@@ -161,8 +162,7 @@ void interval_control_code(void)
   if (ball_controller_enabled()) {
     float pos_desired = pos_desired_get();
     float angle_desired = ball_controller_position_to_motor_angle(
-      pos_desired, position, &ball_controller_init_output, &ball_controller_init_error
-    );
+        pos_desired, position, &ball_controller_init_state);
     theta_desired_set(angle_desired);
   }
   if (motor_controller_enabled()) {
