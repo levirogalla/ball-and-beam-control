@@ -373,7 +373,7 @@ graph represents where the maximum voltage hits 6V, and so that is the boundary 
 for $\zeta$ and $\omega_n$ is now available, which will be translated into dominant poles using equation \ref{eq:second-order-ch-poly}.
 \par
 Now that the dominant poles have a chosen appropriate range, the non-dominant poles can be discussed. There are seven poles in total
-and we directly choose two of them by selecting $\zeta$ and $\omega_n$ but we still have 5 poles unaccounted for. Since our controller has 
+and we directly choose two of them by selecting $\zeta$ and $\omega_n$ but we still have 5 poles unaccounted for. Since our controller has
 five tunable parameters, but there are seven equations, so we need two more unkowns which are determined based on the chosen $\omega_n$ and $\zeta$ along with the other
 controller parameters. Finally the last three poles will have to be on the real axis so as to not introduce extra
 oscillations to the system, and they will also have to be far from the origin so that they decay quickly enough
@@ -459,14 +459,42 @@ which can then be implemented directly in the Arduino code.
 
 \section{Question D}
 
-Figure \ref{fig:d-response} is the implementation of the above discrete outer-loop controller.
+With the gear angle saturator in place, the discrete controller was implemented into the Arduino code.
+Figure \ref{fig:d-response-many} is the implementation of the above discrete outer-loop controller, and figure \ref{fig:d-response}
+shows a closer look at the reponse.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/d-response-many.png}
+  \caption{Designed Controller Step Response over multiple periods}
+  \label{fig:d-response-many}
+\end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/d-response.png}
-  \caption{Designed Controller Step Response over multiple periods}
+  \caption{Designed Controller Step Response Zoomed}
   \label{fig:d-response}
 \end{figure}
+
+The controller clearly demonstrated consistent behaviour over multiple periods. It also
+clearly achieves two out of the three desired time-domain
+specifications, those being a low damping ratio and fast
+two percent settling time. However, the most obvious issue
+with this system is the third time-domain characteristic which it does meet:
+the steady-state error. This value is meant to be zero,
+but according to the graph, it is consistenly off by roughly $0.2m$.
+The reason for this is the existence of ball stiction, but
+it is slightly more complicated than that. Once the controller
+brings the ball very close to its reference position on the beam,
+its error decreases, and so too does the affect had by
+the proportional gain. At an error of around $0.2m$, the proportional
+error is no longer large enough to overcome the static friction
+between the ball and the beam. However, rather than improving this
+by introducing a solution that directly addresses the static friction,
+this issue is solved by a low-pass filter on the reference input position,
+as described in detail in the following section.
+
 
 \section{Question E}
 
