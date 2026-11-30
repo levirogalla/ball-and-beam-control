@@ -185,7 +185,7 @@ period.
 \end{figure}
 
 \section{Question B}
-The sample controller must now be implemented in the physical system. Since the controller is running on
+The sample controller must now be implemented in the physical system using the method of emulation. Since the controller is running on
 an Arduino, which is digital, it must first be discretized. The Bilinear Transformation will be used,
 with the following substitution for $s$:
 
@@ -301,7 +301,7 @@ The characteristic polynomial of the actual system is then, shown in equation \r
 \end{equation}
 
 Where $N_P$ and $N_C$ are the numerators of the plant and controller, respectively, and $D_P$ and $D_C$ are
-the denominators of the plant and contrller, respectively. The characteristic polynomial of the actual system
+the denominators of the plant and controller, respectively. The characteristic polynomial of the actual system
 will be seventh order, since that is the maximum order of the products of the numerators and denominators of
 the plant and the controller. Since pole placement involves comparing the characteristic polynomial of the
 actual system with that of the desired one, it must be that the desired characteristic polynomial is also
@@ -515,7 +515,7 @@ peak voltage. The results are shown in Figure~\ref{fig:vpeak_wn_tau}.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\linewidth]{peak_voltage_vs_wn_tau.png} % TODO: your file name
+  \includegraphics[width=0.75\linewidth]{figures/e-peak-voltage-vs-wn-tau.png} % TODO: your file name
   \caption{Peak motor voltage as a function of natural frequency $\omega_n$
     and pre-filter time constant $\tau$, with $\zeta = 1$.}
   \label{fig:vpeak_wn_tau}
