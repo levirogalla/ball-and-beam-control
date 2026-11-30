@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796017497.38145 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1796017502.65904 2
+["pdflatex"] 1796017734.43148 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1796017737.01963 2
   "../../main/main.ino" 1796016914 6102 0849416567a5b0a2649efbbecc162f8f ""
   "../../main/src/geeWhiz/geeWhiz.cpp" 1791254388 1431 2bb67ec6123aedcc5d63b6054fdf1a01 ""
   "../../main/src/geeWhiz/geeWhiz.h" 1790804651 373 194fe4b81557be7eceb8a5131e4c3688 ""
@@ -124,9 +124,9 @@
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "aux_files/e-peak-voltage-vs-wn-tau.png" 0 -1 0 ""
-  "aux_files/main.aux" 1796017502 7521 25dd2b3ad3dd74cdff44964f825f6b0a "pdflatex"
-  "aux_files/main.out" 1796017502 1015 2e2985b225ab2eaf1fd34ff35cce65f4 "pdflatex"
-  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1796017496 29649 f4d58bab2ae00b364b1d3b58f3083d69 ""
+  "aux_files/main.aux" 1796017736 7521 24b284850ac9ca0695d66b116712dd04 "pdflatex"
+  "aux_files/main.out" 1796017736 1015 2e2985b225ab2eaf1fd34ff35cce65f4 "pdflatex"
+  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1796017729 29856 c838b4eb60005239c80dba51f102261d ""
   "diagrams/lab3_block_diagram.pdf" 1796015252 115034 cc1e0ea425b70965b2339345a626876f ""
   "e-peak-voltage-vs-wn-tau.png" 0 -1 0 ""
   "figures/a-inner-loop-model.png" 1795142054 17819 47f5b9517e83852f8c1ab3be28477412 ""
@@ -141,9 +141,10 @@
   "figures/c-outer-controller-response.png" 1795895133 26933 5201f183b8101193140bfca2cb0ac227 ""
   "figures/c-outer-loop-controller-design.jpeg" 1795889275 588369 6bdefaad0019aa9f4d2d1a11c19e8317 ""
   "figures/d-response.png" 1796015447 21336 ec34e2f609003f556425bc84b089e8b5 ""
+  "figures/e-peak-voltage-vs-wn-tau.png.png" 1796017729 267173 89acdbdebaa0f1218ee8a4090511ecf5 ""
   "figures/e-response-close.png" 1796013723 25902 8e8929cbe5972fbe6d59af35db813e04 ""
   "figures/e-response.png" 1796013671 55386 b1028ca7e462425eb922c72d2c9b17cc ""
-  "main.tex" 1796017496 29649 f4d58bab2ae00b364b1d3b58f3083d69 ""
+  "main.tex" 1796017729 29856 c838b4eb60005239c80dba51f102261d ""
   (generated)
   "aux_files/main.aux"
   "aux_files/main.log"
