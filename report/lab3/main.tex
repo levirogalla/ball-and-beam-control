@@ -246,13 +246,13 @@ not present in the simulated model) can be explained using the Final Value Theor
 states the following formula to be true:
 
 \begin{equation}
-  \lim_{t \to \inf} f(t) = \lim_{s \to 0} sF(s)
+  \lim_{t \to \infty} f(t) = \lim_{s \to 0} sF(s)
 \end{equation}
 
 Which can be used to solve for the steady state error of the system:
 
 \begin{equation}
-  \lim_{t \to \inf} e(t) = e_{ss} = \lim_{s \to 0} sE(s)
+  \lim_{t \to \infty} e(t) = e_{ss} = \lim_{s \to 0} sE(s)
 \end{equation}
 \begin{equation}
   e_{ss} = \lim_{s \to 0} s\frac{1}{1+C(s)P(s)} \frac{r_0}{s} = 0
@@ -293,7 +293,7 @@ specifications provided. Equation \ref{eq:plant} shows the full plant (which inc
 
 \begin{equation}
   \label{eq:plant}
-  P(s) = \frac{- 66.2643344750649s - 3659.13168349257}{s^5 + 80.1772601756227*s^4 + 1633.93997901364*s^3 + 14137.4739051196*s^2}
+  P(s) = \frac{- 66.2643344750649s - 3659.13168349257}{s^5 + 80.1772601756227s^4 + 1633.93997901364s^3 + 14137.4739051196s^2}
 \end{equation}
 
 The controller will be designed as a strictly proper second order controller;
@@ -327,7 +327,7 @@ namely the maximum overshoot percentage and 2\% settling time, the maximum dampi
 natural frequency can be determined, using the following two equations:
 
 \begin{equation}
-  \zeta < \frac{ln(frac{OS\%}{100\%})}{\sqrt{\pi^2 + (ln (\frac{OS\%}{100\%}))^2}}
+  \zeta < \frac{ln(\frac{OS\%}{100\%})}{\sqrt{\pi^2 + (ln (\frac{OS\%}{100\%}))^2}}
 \end{equation}
 
 \begin{equation}
@@ -342,7 +342,7 @@ specifications gives the following values:
 \]
 
 \[
-  \omega_n > 1.2533 \ (when \zeta = \zeta_{min})
+  \omega_n > 1.2533 \ (\text{when}\  \zeta = \zeta_{min})
 \]
 
 Choosing these values provides the two dominant poles for the desired characteric polynomial, using the following
@@ -383,8 +383,7 @@ the more voltage required to enable this quick delay, and they will push the vol
 reasons they have been chosen to be five times further away from the imaginary axis than the dominant
 poles. \par
 
-The pole placements were then experimented with, within the appropriate range provided by figure \ref{fig:c-outer-loop-controller-design},
-until they met the time-domain and maximum voltage criteria. The chosen values are shown below:
+The pole placements were selected within the appropriate range provided by figure \ref{fig:c-outer-loop-controller-design}, The chosen values are shown below:
 
 \[
   \zeta = 0.966869
@@ -426,7 +425,7 @@ implementations. Using the bilinear transform once again, for reasons already li
 is as seen in equation \ref{eq:disc-controller}.
 
 \begin{equation}
-  D[z] = \frac{-0.04923 z^2 - 9.324e-06 z + 0.04922}{z^2 - 1.995 z + 0.9946}
+  D[z] = \frac{-0.04923 z^2 - 9.324 \times 10^{-6} z + 0.04922}{z^2 - 1.995 z + 0.9946}
   \label{eq:disc-controller}
 \end{equation}
 
@@ -550,7 +549,7 @@ peak voltage. The results are shown in Figure~\ref{fig:vpeak_wn_tau}.
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.75\linewidth]{figures/e-peak-voltage-vs-wn-tau.png} % TODO: your file name
+  \includegraphics[width=0.75\linewidth]{figures/e-peak-voltage-vs-wn-tau.png}
   \caption{Peak motor voltage as a function of natural frequency $\omega_n$
     and pre-filter time constant $\tau$, with $\zeta = 1$.}
   \label{fig:vpeak_wn_tau}
