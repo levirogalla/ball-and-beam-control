@@ -153,7 +153,7 @@ void loop()
   Serial.print(", ");
   Serial.print(angle, 5);
   Serial.print(", ");
-  Serial.print(dist, 8);
+  Serial.println(dist, 8);
 }
 
 // ================== Control ISR ==================
