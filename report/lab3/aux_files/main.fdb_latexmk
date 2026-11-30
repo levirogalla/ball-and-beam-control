@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796020344.07785 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1796020348.90812 0
+["pdflatex"] 1796021402.39477 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1796021407.65119 0
   "../../main/main.ino" 1796019115 6102 b20b3b3fd4f19202b37427dae925e3f7 ""
   "../../main/src/geeWhiz/geeWhiz.cpp" 1791254388 1431 2bb67ec6123aedcc5d63b6054fdf1a01 ""
   "../../main/src/geeWhiz/geeWhiz.h" 1790804651 373 194fe4b81557be7eceb8a5131e4c3688 ""
@@ -123,9 +123,9 @@
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1657800696 9714 ba3194bd52c8499b3f1e3eb91d409670 ""
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
-  "aux_files/main.aux" 1796020348 8107 d05a5b61a8fb8b32b613c0ea9417bfbc "pdflatex"
-  "aux_files/main.out" 1796020348 845 63cba4d2355351f28e1599a7b71c8dab "pdflatex"
-  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1796020338 31652 ae81a70daea55f1e9b878c838cb32af1 ""
+  "aux_files/main.aux" 1796021407 8049 88f757699d4bb57e4a58d68002b670fd "pdflatex"
+  "aux_files/main.out" 1796021407 845 63cba4d2355351f28e1599a7b71c8dab "pdflatex"
+  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1796021401 31805 fbdd9bcc0ca6a39cf362e4a52f1275f3 ""
   "diagrams/lab3_block_diagram.pdf" 1796015252 115034 cc1e0ea425b70965b2339345a626876f ""
   "figures/a-inner-loop-model.png" 1795142054 17819 47f5b9517e83852f8c1ab3be28477412 ""
   "figures/a-lab2-matlab-model.png" 1795140397 13469 b1ab1176a8531ec84d7f7c52dd567d1c ""
@@ -144,7 +144,7 @@
   "figures/e-response-close.png" 1796013723 25902 8e8929cbe5972fbe6d59af35db813e04 ""
   "figures/e-response.png" 1796013671 55386 b1028ca7e462425eb922c72d2c9b17cc ""
   "figures/e-simulink-filt.png" 1796020197 971132 81b5770af85df836d406cf97209d974f ""
-  "main.tex" 1796020338 31652 ae81a70daea55f1e9b878c838cb32af1 ""
+  "main.tex" 1796021401 31805 fbdd9bcc0ca6a39cf362e4a52f1275f3 ""
   (generated)
   "aux_files/main.aux"
   "aux_files/main.log"
