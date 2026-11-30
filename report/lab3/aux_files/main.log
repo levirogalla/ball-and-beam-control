@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  29 NOV 2026 23:22
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.3.28)  29 NOV 2026 23:43
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -323,7 +323,11 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count301
 \l__pdf_internal_box=\box57
-) (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
+) (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux
+
+LaTeX Warning: Label `fig:d-response' multiply defined.
+
+)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 17.
@@ -404,7 +408,7 @@ Package hyperref Info: Link coloring OFF on input line 17.
 \openout3 = `main.out'.
 
 \c@lstlisting=\count308
-<../common/figures/University_of_Waterloo_seal.png, id=15, 501.875pt x 501.875pt>
+<../common/figures/University_of_Waterloo_seal.png, id=23, 501.875pt x 501.875pt>
 File: ../common/figures/University_of_Waterloo_seal.png Graphic file (type png)
 <use ../common/figures/University_of_Waterloo_seal.png>
 Package pdftex.def Info: ../common/figures/University_of_Waterloo_seal.png  used on input line 26.
@@ -412,7 +416,7 @@ Package pdftex.def Info: ../common/figures/University_of_Waterloo_seal.png  used
  [1
 
 {C:/Users/igora/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <../common/figures/University_of_Waterloo_seal.png>]
-<../common/figures/declaration.png, id=25, 240.9pt x 277.035pt>
+<../common/figures/declaration.png, id=33, 240.9pt x 277.035pt>
 File: ../common/figures/declaration.png Graphic file (type png)
 <use ../common/figures/declaration.png>
 Package pdftex.def Info: ../common/figures/declaration.png  used on input line 60.
@@ -425,7 +429,7 @@ l.63 \clearpage
                 [1
 
  <../common/figures/declaration.png>]
-<figures/a-lab2-matlab-model.png, id=31, 354.32375pt x 76.78688pt>
+<figures/a-lab2-matlab-model.png, id=39, 354.32375pt x 76.78688pt>
 File: figures/a-lab2-matlab-model.png Graphic file (type png)
 <use figures/a-lab2-matlab-model.png>
 Package pdftex.def Info: figures/a-lab2-matlab-model.png  used on input line 75.
@@ -438,12 +442,12 @@ LaTeX Font Info:    Trying to load font information for U+msb on input line 86.
  (C:\Users\igora\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
-<figures/a-inner-loop-model.png, id=33, 417.56pt x 63.23625pt>
+<figures/a-inner-loop-model.png, id=41, 417.56pt x 63.23625pt>
 File: figures/a-inner-loop-model.png Graphic file (type png)
 <use figures/a-inner-loop-model.png>
 Package pdftex.def Info: figures/a-inner-loop-model.png  used on input line 102.
 (pdftex.def)             Requested size: 328.82707pt x 49.80072pt.
-<figures/a-system-model-sample-ctrler.png, id=36, 887.315pt x 142.03062pt>
+<figures/a-system-model-sample-ctrler.png, id=44, 887.315pt x 142.03062pt>
 File: figures/a-system-model-sample-ctrler.png Graphic file (type png)
 <use figures/a-system-model-sample-ctrler.png>
 Package pdftex.def Info: figures/a-system-model-sample-ctrler.png  used on input line 117.
@@ -461,12 +465,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.2}) has
                                                   \__shipout_drop_firstpage_...
 l.121 
        <./figures/a-lab2-matlab-model.png> <./figures/a-inner-loop-model.png>]
-<figures/a-system-model-sample-ctrler-performance.png, id=54, 531.48563pt x 313.17pt>
+<figures/a-system-model-sample-ctrler-performance.png, id=62, 531.48563pt x 313.17pt>
 File: figures/a-system-model-sample-ctrler-performance.png Graphic file (type png)
 <use figures/a-system-model-sample-ctrler-performance.png>
 Package pdftex.def Info: figures/a-system-model-sample-ctrler-performance.png  used on input line 128.
 (pdftex.def)             Requested size: 328.82707pt x 193.76198pt.
-<figures/a-system-model-sample-ctrler-performance-zoomed.png, id=56, 528.97626pt x 314.67563pt>
+<figures/a-system-model-sample-ctrler-performance-zoomed.png, id=64, 528.97626pt x 314.67563pt>
 File: figures/a-system-model-sample-ctrler-performance-zoomed.png Graphic file (type png)
 <use figures/a-system-model-sample-ctrler-performance-zoomed.png>
 Package pdftex.def Info: figures/a-system-model-sample-ctrler-performance-zoomed.png  used on input line 138.
@@ -487,7 +491,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.5}) has
                                                   \__shipout_drop_firstpage_...
 l.147 
        <./figures/a-system-model-sample-ctrler.png> <./figures/a-system-model-sample-ctrler-performance.png> <./figures/a-system-model-sample-ctrler-performance-zoomed.png>]
-<figures/b-response.png, id=70, 602.25pt x 372.39125pt>
+<figures/b-response.png, id=78, 602.25pt x 372.39125pt>
 File: figures/b-response.png Graphic file (type png)
 <use figures/b-response.png>
 Package pdftex.def Info: figures/b-response.png  used on input line 182.
@@ -498,18 +502,18 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.6}) has
                                                   \__shipout_drop_firstpage_...
 l.194 \end{equation}
                      <./figures/b-response.png>] [5]
-<figures/c-outer-loop-controller-design.jpeg, id=99, 1648.1575pt x 1726.45pt>
+<figures/c-outer-loop-controller-design.jpeg, id=107, 1648.1575pt x 1726.45pt>
 File: figures/c-outer-loop-controller-design.jpeg Graphic file (type jpg)
 <use figures/c-outer-loop-controller-design.jpeg>
 Package pdftex.def Info: figures/c-outer-loop-controller-design.jpeg  used on input line 308.
 (pdftex.def)             Requested size: 328.82707pt x 344.44089pt.
  [6] [7 <./figures/c-outer-loop-controller-design.jpeg>]
-<figures/c-outer-controller-response.png, id=119, 528.47438pt x 331.73938pt>
+<figures/c-outer-controller-response.png, id=127, 528.47438pt x 331.73938pt>
 File: figures/c-outer-controller-response.png Graphic file (type png)
 <use figures/c-outer-controller-response.png>
 Package pdftex.def Info: figures/c-outer-controller-response.png  used on input line 352.
 (pdftex.def)             Requested size: 328.82707pt x 206.41531pt.
-<figures/c-outer-controller-response-voltage.png, id=120, 525.965pt x 328.72812pt>
+<figures/c-outer-controller-response-voltage.png, id=128, 525.965pt x 328.72812pt>
 File: figures/c-outer-controller-response-voltage.png Graphic file (type png)
 <use figures/c-outer-controller-response-voltage.png>
 Package pdftex.def Info: figures/c-outer-controller-response-voltage.png  used on input line 359.
@@ -525,12 +529,12 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.8}) has
                                                   \__shipout_drop_firstpage_...
 l.369 \begin{equation}
                        <./figures/c-outer-controller-response.png> <./figures/c-outer-controller-response-voltage.png>]
-<figures/c-disc-response.png, id=133, 527.47063pt x 311.66437pt>
+<figures/c-disc-response.png, id=141, 527.47063pt x 311.66437pt>
 File: figures/c-disc-response.png Graphic file (type png)
 <use figures/c-disc-response.png>
 Package pdftex.def Info: figures/c-disc-response.png  used on input line 380.
 (pdftex.def)             Requested size: 328.82707pt x 194.2904pt.
-<figures/c-disc-voltage.png, id=134, 529.98pt x 315.1775pt>
+<figures/c-disc-voltage.png, id=142, 529.98pt x 315.1775pt>
 File: figures/c-disc-voltage.png Graphic file (type png)
 <use figures/c-disc-voltage.png>
 Package pdftex.def Info: figures/c-disc-voltage.png  used on input line 387.
@@ -545,26 +549,99 @@ pdfTeX warning (ext4): destination with the same identifier (name{figure.10}) ha
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
 l.398 \end{align*}
-                   <./figures/c-disc-response.png> <./figures/c-disc-voltage.png>] [10] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
+                   <./figures/c-disc-response.png> <./figures/c-disc-voltage.png>]
+
+LaTeX Warning: File `figures/d-response.png' not found on input line 407.
+
+
+c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:407: Package pdftex.def Error: File `figures/d-response.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.407 ...th=0.7\textwidth]{figures/d-response.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+
+LaTeX Warning: File `figures/d-response-close.png' not found on input line 416.
+
+
+c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex:416: Package pdftex.def Error: File `figures/d-response-close.png' not found: using draft setting.
+
+See the pdftex.def package documentation for explanation.
+Type  H <return>  for immediate help.
+ ...                                              
+                                                  
+l.416 ...\textwidth]{figures/d-response-close.png}
+                                                  
+Try typing  <return>  to proceed.
+If that doesn't work, type  X <return>  to quit.
+
+[10
+pdfTeX warning (ext4): destination with the same identifier (name{figure.11}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.420 
+      ]
+<figures/e-response.png, id=162, 602.25pt x 372.39125pt>
+File: figures/e-response.png Graphic file (type png)
+<use figures/e-response.png>
+Package pdftex.def Info: figures/e-response.png  used on input line 426.
+(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
+
+
+LaTeX Warning: Reference `fig:e-response-close' on page 11 undefined on input line 431.
+
+<figures/e-response-close.png, id=163, 602.25pt x 372.39125pt>
+File: figures/e-response-close.png Graphic file (type png)
+<use figures/e-response-close.png>
+Package pdftex.def Info: figures/e-response-close.png  used on input line 435.
+(pdftex.def)             Requested size: 328.82707pt x 203.33275pt.
+[11
+pdfTeX warning (ext4): destination with the same identifier (name{figure.12}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.438 \end{figure}
+                  
+pdfTeX warning (ext4): destination with the same identifier (name{figure.13}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.438 \end{figure}
+                   <./figures/e-response.png>] [12
+pdfTeX warning (ext4): destination with the same identifier (name{figure.14}) has been already used, duplicate ignored
+<argument> ...shipout:D \box_use:N \l_shipout_box 
+                                                  \__shipout_drop_firstpage_...
+l.443 \end{document}
+                     <./figures/e-response-close.png>] (c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
+
+LaTeX Warning: There were multiply-defined labels.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 2849433154D18DC8386A0E95CA29B6D7;288.
+(rerunfilecheck)             Checksum: B8A03148E8E4890EF147767874F91BBE;480.
  ) 
 Here is how much of TeX's memory you used:
- 12291 strings out of 474486
- 191665 string characters out of 5743755
+ 12384 strings out of 474486
+ 194442 string characters out of 5743755
  1936542 words of memory out of 5000000
- 34387 multiletter control sequences out of 15000+600000
- 564226 words of font info for 59 fonts, out of 8000000 for 9000
+ 34470 multiletter control sequences out of 15000+600000
+ 564702 words of font info for 61 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  75i,8n,79p,637b,474s stack positions out of 10000i,1000n,20000p,200000b,200000s
-<C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (11 pages, 1075196 bytes).
+<C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmbx12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr12.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr6.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb><C:/Users/igora/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
+Output written on "c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.pdf" (13 pages, 1172232 bytes).
 PDF statistics:
- 203 PDF objects out of 1000 (max. 8388607)
- 43 named destinations out of 1000 (max. 500000)
- 90 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 241 PDF objects out of 1000 (max. 8388607)
+ 51 named destinations out of 1000 (max. 500000)
+ 116 words of extra memory for PDF output out of 10000 (max. 10000000)
 
