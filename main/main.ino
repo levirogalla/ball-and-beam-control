@@ -156,6 +156,8 @@ void loop()
   Serial.print(", ");
   Serial.print(angle, 5);
   Serial.print(", ");
+  Serial.print(sense_distance_read_raw());
+  Serial.print(", ");
   Serial.print(pos_desired_get(), 5);
   Serial.print(", ");
   Serial.println(dist, 8);

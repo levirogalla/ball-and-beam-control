@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1795911356.5618 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1795911359.12308 0
+["pdflatex"] 1796009423.86607 "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" "output/main.pdf" "main" 1796009427.22508 0
   "../common/figures/University_of_Waterloo_seal.png" 1790800352 71145 0990ef8eff9dd4ac76edf2c7b640b4b4 ""
   "../common/figures/declaration.png" 1790999138 217804 6b9c7f3eca370ebd175728073456a7c7 ""
   "C:/Users/igora/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1795051952 81273 13337b4d62cad88d859596ff40e690da ""
@@ -96,9 +96,9 @@
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/rerunfilecheck/rerunfilecheck.sty" 1657800696 9714 ba3194bd52c8499b3f1e3eb91d409670 ""
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/igora/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
-  "aux_files/main.aux" 1795911358 3589 d8fc1a6666442d76d8ad36d1a4a1c697 "pdflatex"
-  "aux_files/main.out" 1795911358 288 2849433154d18dc8386a0e95ca29b6d7 "pdflatex"
-  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1795911352 15415 d8ea04daa71f49b684284cac0c0f4436 ""
+  "aux_files/main.aux" 1796009426 3589 d8fc1a6666442d76d8ad36d1a4a1c697 "pdflatex"
+  "aux_files/main.out" 1796009426 288 2849433154d18dc8386a0e95ca29b6d7 "pdflatex"
+  "c:/Users/igora/Desktop/School/Class Material/4A/MTE 484/Lab/ball-and-beam-control/report/lab3/main.tex" 1796009418 15415 d8ea04daa71f49b684284cac0c0f4436 ""
   "figures/a-inner-loop-model.png" 1795142054 17819 47f5b9517e83852f8c1ab3be28477412 ""
   "figures/a-lab2-matlab-model.png" 1795140397 13469 b1ab1176a8531ec84d7f7c52dd567d1c ""
   "figures/a-system-model-sample-ctrler-performance-zoomed.png" 1795193501 21041 3df268a56feb86f559963aa4f0d70ac0 ""
@@ -109,7 +109,7 @@
   "figures/c-outer-controller-response-voltage.png" 1795895444 29436 5cbc63fd8ab4ca953d094619ceeef893 ""
   "figures/c-outer-controller-response.png" 1795895133 26933 5201f183b8101193140bfca2cb0ac227 ""
   "figures/c-outer-loop-controller-design.jpeg" 1795889275 588369 6bdefaad0019aa9f4d2d1a11c19e8317 ""
-  "main.tex" 1795911352 15415 d8ea04daa71f49b684284cac0c0f4436 ""
+  "main.tex" 1796009418 15415 d8ea04daa71f49b684284cac0c0f4436 ""
   (generated)
   "aux_files/main.aux"
   "aux_files/main.log"
