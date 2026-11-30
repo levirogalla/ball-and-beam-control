@@ -14,11 +14,12 @@ wRange    = [-1 10];                   % log10 of frequency range, rad/s
 Wn0   = 3.4;                      % fixed Wn for the zeta sweep
 zeta0 = 0.994343;                     % fixed zeta for the Wn sweep
 
-% designWn = 0.94;                     % design point to check at the end
-% designZeta   = 0.994343;
-designWn = 2.28894;                     % design point to check at the end
-designZeta   = 1;
-designTau = 0.758794;
+designWn = 0.94;                     % design point to check at the end
+designTau = 0;
+designZeta   = 0.994343;
+% designWn = 2.28894;                     % design point to check at the end
+% designZeta   = 1;
+% designTau = 0.758794;
 
 stepSize     = 0.15;                     % reference step size
 Vmax         = 6;                     % motor voltage limit
@@ -72,7 +73,7 @@ voltageTF = T / (motorPlant * K2 * K3/s^2);
 
 voltageTFZeta = subs(voltageTF, [P1 P2 K2 K3 tau], [-1.8906 0.018107 0.0609 -4.25 0]);
 voltageResponse = matlabFunction(voltageTFZeta, 'Vars', {s, zeta, Wn});
-% plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, 100, 100, '\zeta');
+plotVoltageResponse(isGood, voltageResponse, stepSize, zetaRange, WnRange, Vmax, 1000, 200, '\zeta');
 
 voltageTFTau = subs(voltageTF, [P1 P2 K2 K3 zeta], [-1.8906 0.018107 0.0609 -4.25 1]); % lock zeta to 1 for critical damping
 voltageResponse = matlabFunction(voltageTFTau, 'Vars', {s, tau, Wn});

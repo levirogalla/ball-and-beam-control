@@ -22,6 +22,12 @@ float custom_ball_controller_position_to_motor_angle(float dist_target,
                                                      float *previous_state1,
                                                      float *previous_state2);
 
+float custom_ball_controller_position_to_motor_angle2(float dist_target,
+                                                      float dist,
+                                                      float *previous_state0,
+                                                      float *previous_state1,
+                                                      float *previous_state2);
+
 void motor_controller_enable(bool enable);
 
 bool motor_controller_enabled();
