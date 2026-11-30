@@ -361,7 +361,8 @@ can be made showing the relationship between the three requirements.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/c-outer-loop-controller-design.jpeg}
+  \includegraphics[width=0.7\textwidth]{figures/c-outer-loop-controller-design.png}
+  \caption{Max voltage as a function of $\zeta$ and $\omega_n$}
   \label{fig:c-outer-loop-controller-design}
 \end{figure}
 
@@ -371,13 +372,15 @@ those values of $\zeta$ and $\omega_n$ do not meet the time-domain specification
 graph represents where the maximum voltage hits 6V, and so that is the boundary for this system. A range of values
 for $\zeta$ and $\omega_n$ is now available, which will be translated into dominant poles using equation \ref{eq:second-order-ch-poly}.
 \par
-Now that the dominant poles have a chosen appropriate range, the non-dominant poles can be discussed. Five of these
-poles will exist, and they will have to be on the real axis so as to not introduce extra
+Now that the dominant poles have a chosen appropriate range, the non-dominant poles can be discussed. There are seven poles in total
+and we directly choose two of them by selecting $\zeta$ and $\omega_n$ but we still have 5 poles unaccounted for. Since our controller has 
+five tunable parameters, but there are seven equations, so we need two more unkowns which are determined based on the chosen $\omega_n$ and $\zeta$ along with the other
+controller parameters. Finally the last three poles will have to be on the real axis so as to not introduce extra
 oscillations to the system, and they will also have to be far from the origin so that they decay quickly enough
 so as to not
 have a tangible effect on the system response. However, they cannot be too far away, as the faster the decay,
 the more voltage required to enable this quick delay, and they will push the voltage values too high. For these
-reasons they have been chosen to be roughly five times further away from the imaginary axis than the dominant
+reasons they have been chosen to be five times further away from the imaginary axis than the dominant
 poles. \par
 
 The pole placements were then experimented with, within the appropriate range provided by figure \ref{fig:c-outer-loop-controller-design},
@@ -391,7 +394,7 @@ until they met the time-domain and maximum voltage criteria. The chosen values a
   \omega_n = 0.944444
 \]
 
-The controller coefficients were then solved for using Matlab, by equating the desired characteristic polynomial
+The controller coefficients were then solved for using symbolic Matlab equations, by equating the desired characteristic polynomial
 to that of the actual system. The following controller was calculated:
 
 \begin{equation}

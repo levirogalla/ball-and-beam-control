@@ -148,6 +148,7 @@ OUTPUT c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam
 INPUT c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.out
 INPUT c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.out
 OUTPUT c:\Users\igora\Desktop\School\Class Material\4A\MTE 484\Lab\ball-and-beam-control\report\lab3\aux_files\main.out
+INPUT C:\Users\igora\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT ..\common\figures\University_of_Waterloo_seal.png
 INPUT ..\common\figures\University_of_Waterloo_seal.png
 INPUT ..\common\figures\University_of_Waterloo_seal.png
@@ -160,7 +161,6 @@ INPUT C:\Users\igora\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tf
 INPUT C:\Users\igora\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
 INPUT C:\Users\igora\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmr12.tfm
 INPUT C:\Users\igora\AppData\Local\Programs\MiKTeX\fonts\tfm\public\cm\cmbx12.tfm
-INPUT C:\Users\igora\AppData\Local\MiKTeX\fonts\map\pdftex\pdftex.map
 INPUT ..\common\figures\declaration.png
 INPUT ..\common\figures\declaration.png
 INPUT ..\common\figures\declaration.png
@@ -252,13 +252,13 @@ INPUT .\figures\b-response.png
 INPUT .\figures\b-response.png
 INPUT .\figures\b-response.png
 INPUT .\figures\b-response.png
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
-INPUT .\figures\c-outer-loop-controller-design.jpeg
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
+INPUT .\figures\c-outer-loop-controller-design.png
 INPUT .\figures\c-outer-controller-response.png
 INPUT .\figures\c-outer-controller-response.png
 INPUT .\figures\c-outer-controller-response.png
