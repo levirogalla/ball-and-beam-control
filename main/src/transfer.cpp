@@ -28,9 +28,12 @@
 #define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G1 -0.0013367403f
 #define CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G2 -3.0135254f
 
-#define BALL_CONTROLLER_PREVIOUS_OUTPUT_COEFF 0.99875078076f
-#define BALL_CONTROLLER_CURRENT_ERROR_COEFF -6.9962398501f
-#define BALL_CONTROLLER_PREVIOUS_ERROR_COEFF 6.9950156152f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F0 0.99455737f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F1 -1.9945461f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2 1.0f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G0 0.049215889f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G1 -9.3236568e-06f
+#define CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G2 -0.049225212f
 
 float pot_angle_raw_to_rad(int v)
 {
@@ -91,6 +94,7 @@ static float input_lowpass_filter(float in, float *previous_state)
   return u;
 }
 
+// With lowpass
 float custom_ball_controller_position_to_motor_angle(float dist_target,
                                                      float dist,
                                                      float *previous_state0,
@@ -115,6 +119,36 @@ float custom_ball_controller_position_to_motor_angle(float dist_target,
                 *previous_state0 +
             (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_G0 /
              CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F2) *
+                *previous_state1;
+  *previous_state1 = *previous_state0;
+  *previous_state0 = state;
+  return u;
+}
+
+// No lowpass
+float custom_ball_controller_position_to_motor_angle2(float dist_target,
+                                                      float dist,
+                                                      float *previous_state0,
+                                                      float *previous_state1,
+                                                      float *previous_state2) {
+  float dist_target_filt = input_lowpass_filter(dist_target, previous_state2);
+  float err = dist_target_filt - dist;
+  /* *previous_state0 = state[k-1], *previous_state1 = state[k-2] */
+  float state = err -
+                (CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F1 /
+                 CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2) *
+                    *previous_state0 -
+                (CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F0 /
+                 CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2) *
+                    *previous_state1;
+  float u = (CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G2 /
+             CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2) *
+                state +
+            (CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G1 /
+             CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2) *
+                *previous_state0 +
+            (CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_G0 /
+             CUSTOM_DISTANCE_CONTROLLER2_SECOND_ORDER_F2) *
                 *previous_state1;
   *previous_state1 = *previous_state0;
   *previous_state0 = state;
