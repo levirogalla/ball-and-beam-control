@@ -300,15 +300,15 @@ encroach $\pm 6V$.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/c-outer-controller-response.png}
-  \label{fig:c-outer-controller-response}
   \caption{Full system step response}
+  \label{fig:c-outer-controller-response}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/c-outer-controller-response-voltage.png}
-  \label{fig:c-outer-controller-response-voltage}
   \caption{Voltage output of system step response}
+  \label{fig:c-outer-controller-response-voltage}
 \end{figure}
 
 The continuous controller must now be discretized in order to succesfully implement it into the Arduino
@@ -317,8 +317,8 @@ implementations. Using the bilinear transform once again, for reasons already li
 is as seen in equation \ref{eq:disc-controller}.
 
 \begin{equation}
-  \label{eq:disc-controller}
   D[z] = \frac{-0.04923 z^2 - 9.324e-06 z + 0.04922}{z^2 - 1.995 z + 0.9946}
+  \label{eq:disc-controller}
 \end{equation}
 
 Once discretized, the discrete controller was implemented into the Simulink model, and its response and
@@ -328,22 +328,23 @@ respectively.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/c-disc-response.png}
-  \label{fig:c-disc-response}
   \caption{Discrete controller system step input response}
+  \label{fig:c-disc-response}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/c-disc-voltage.png}
-  \label{fig:c-disc-voltage}
   \caption{Discrete controller system voltage output}
+  \label{fig:c-disc-voltage}
 \end{figure}
 
 The discrete controller can then be put through the inverse Z-transform to get the following equation,
 which can then be implemented directly in the Arduino code.
 
-\[
-  u[k] = 1.99454611666546u[k-1] - 0.994557366934563 u[k-2] - 0.0492252124366581 e[k] - 9.32365677652242 \times 10^{-6} e[k-1] + 0.0492158887798816 e[k-2]
-\]
+\begin{align*}
+  u[k] & = 1.99454611666546\,u[k-1] - 0.994557366934563\,u[k-2] - 0.0492252124366581\,e[k] \\
+       & \quad - 9.32365677652242 \times 10^{-6}\,e[k-1] + 0.0492158887798816\,e[k-2]
+\end{align*}
 
 \end{document}
