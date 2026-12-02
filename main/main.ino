@@ -225,6 +225,9 @@ void interval_control_code(void)
   if (motor_controller_enabled())
   {
     float theta_desired = theta_desired_saturated_get();
+    if (abs(theta_desired) > 0.7) {
+      theta_desired = 0.7;
+    }
     motor_voltage_no_stick_set(motor_controller_theta_to_volt_1(
         theta_desired, angle, &controller_init_state));
   }

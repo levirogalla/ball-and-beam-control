@@ -101,8 +101,9 @@ float custom_ball_controller_position_to_motor_angle(float dist_target,
                                                      float *previous_state1,
                                                      float *previous_state2)
 {
-  float dist_target_filt = input_lowpass_filter(dist_target, previous_state2);
-  float err = dist_target_filt - dist;
+  // float dist_target_filt = input_lowpass_filter(dist_target,
+  // previous_state2);
+  float err = dist_target - dist;
   /* previous_state[0] = state[k-1], previous_state[1] = state[k-2] */
   float state = err -
                 (CUSTOM_DISTANCE_CONTROLLER_SECOND_ORDER_F1 /
