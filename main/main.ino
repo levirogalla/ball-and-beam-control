@@ -8,7 +8,7 @@
 
 #define ISR_PERIOD_US 500
 
-#define USE_CUSTOM_BALL_CONTROLLER 1
+#define USE_CUSTOM_BALL_CONTROLLER 3
 
 // ================== Pins ==================
 int MOT_PIN = A0; // motor angle sensor
@@ -181,7 +181,8 @@ static float controller_init_state = 0;
 // // one state: @Levi if you could figure that out that'd be dope thx
 // static float ball_controller_init_error = 0;
 // static float ball_controller_init_output = 0;
-#if USE_CUSTOM_BALL_CONTROLLER == 1 || USE_CUSTOM_BALL_CONTROLLER == 2
+#if USE_CUSTOM_BALL_CONTROLLER == 1 || USE_CUSTOM_BALL_CONTROLLER == 2 ||      \
+    USE_CUSTOM_BALL_CONTROLLER == 3
 static float ball_controller_init_state0 = 0;
 static float ball_controller_init_state1 = 0;
 static float ball_controller_init_state2 = 0;
@@ -206,6 +207,7 @@ void interval_control_code(void)
   if (ball_controller_enabled())
   {
     float pos_desired = pos_desired_get();
+
 #if USE_CUSTOM_BALL_CONTROLLER == 1
     float angle_desired = custom_ball_controller_position_to_motor_angle(
         pos_desired, position, &ball_controller_init_state0,
@@ -215,6 +217,11 @@ void interval_control_code(void)
     float angle_desired = custom_ball_controller_position_to_motor_angle2(
         pos_desired, position, &ball_controller_init_state0,
         &ball_controller_init_state1, &ball_controller_init_state2);
+    theta_desired_set(angle_desired);
+#elif USE_CUSTOM_BALL_CONTROLLER == 3
+    float angle_desired = custom_ball_controller_position_to_motor_angle3(
+        pos_desired, position, &ball_controller_init_state0,
+        &ball_controller_init_state1);
     theta_desired_set(angle_desired);
 #else
     float angle_desired = ball_controller_position_to_motor_angle(
