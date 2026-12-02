@@ -8,7 +8,7 @@
 
 #define ISR_PERIOD_US 500
 
-#define USE_CUSTOM_BALL_CONTROLLER 2
+#define USE_CUSTOM_BALL_CONTROLLER 1
 
 // ================== Pins ==================
 int MOT_PIN = A0; // motor angle sensor
@@ -160,7 +160,19 @@ void loop()
   Serial.print(", ");
   Serial.print(pos_desired_get(), 5);
   Serial.print(", ");
-  Serial.println(dist, 8);
+  Serial.print(dist, 8);
+  Serial.print(", ");
+  Serial.print(0.24f, 5); // upper low limit
+  Serial.print(", ");
+  Serial.print(0.26f, 5); // upper high limit
+  Serial.print(", ");
+  Serial.print(0.106f, 5); // lower high limit
+  Serial.print(", ");
+  Serial.print(0.094f, 5); // lower low limit
+  Serial.print(", ");
+  Serial.print(0.32f, 5); // OS high limit
+  Serial.print(", ");
+  Serial.println(0.032f, 5); // OS low limit
 }
 
 // ================== Control ISR ==================
